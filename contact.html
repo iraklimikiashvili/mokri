@@ -353,6 +353,22 @@
     .wa-float svg { width: 22px; height: 22px; }
     .msng-float svg, .email-float svg, .call-float svg { width: 20px; height: 20px; }
   }
+
+  /* Seven contact channels: 4 + 3 centered, then 2 + 2 + 2 + 1. */
+  #contactChannels { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  #contactChannels > .contact-card { grid-column: span 2; }
+  #contactChannels > .contact-card:nth-child(5) { grid-column: 2 / span 2; }
+  @media (max-width: 1100px) {
+    #contactChannels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #contactChannels > .contact-card:nth-child(5) { grid-column: span 2; }
+    #contactChannels > .contact-card:last-child { grid-column: 2 / span 2; }
+  }
+  @media (max-width: 520px) {
+    #contactChannels { grid-template-columns: minmax(0, 1fr); }
+    #contactChannels > .contact-card,
+    #contactChannels > .contact-card:nth-child(5),
+    #contactChannels > .contact-card:last-child { grid-column: auto; }
+  }
 </style>
 <link rel="stylesheet" href="responsive.css?v=10">
 </head>
@@ -457,7 +473,7 @@
     </div>
   </div>
 
-  <div class="contacts-grid">
+  <div class="contacts-grid" id="contactChannels">
     <!-- Phone -->
     <a href="tel:+995555555555" class="contact-card">
       <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg></div>
@@ -480,6 +496,22 @@
       <div class="contact-label">Messenger</div>
       <div class="contact-value">mokri</div>
       <div class="contact-sub"><span data-lang="ka" class="active">სწრაფი პასუხი</span><span data-lang="en">Fast response</span><span data-lang="ru">Быстрый ответ</span></div>
+    </a>
+
+    <!-- Telegram -->
+    <a href="https://t.me/mokri" target="_blank" rel="noopener noreferrer" class="contact-card">
+      <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10.5 21 3l-4.5 18-5.3-6-4 3v-5L3 10.5Z"/><path d="m7.2 13 9.8-6-5.8 8"/></svg></div>
+      <div class="contact-label">Telegram</div>
+      <div class="contact-value">@mokri</div>
+      <div class="contact-sub"><span data-lang="ka" class="active">მოგვწერეთ Telegram-ში</span><span data-lang="en">Message us on Telegram</span><span data-lang="ru">Напишите нам в Telegram</span></div>
+    </a>
+
+    <!-- Signal -->
+    <a href="https://signal.me/#p/mokri" target="_blank" rel="noopener noreferrer" class="contact-card">
+      <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 16.1A9 9 0 1 1 8 20.3L3 21l1.2-4.9Z" stroke-dasharray="2.4 2.2"/><path d="M6.7 15.4A6.2 6.2 0 1 1 9 18l-3.5.8 1.2-3.4Z"/></svg></div>
+      <div class="contact-label">Signal</div>
+      <div class="contact-value">MOKRI</div>
+      <div class="contact-sub"><span data-lang="ka" class="active">მოგვწერეთ Signal-ში</span><span data-lang="en">Message us on Signal</span><span data-lang="ru">Напишите нам в Signal</span></div>
     </a>
 
     <!-- Email -->
