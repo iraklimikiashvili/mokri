@@ -9,10 +9,10 @@
 
     /* ——— Safe localStorage helpers (handle disabled / quota) ——— */
     function safeGet(storage, key) {
-      try { return storage.getItem(key); } catch (e) { return null; }
+      try { return window[storage].getItem(key); } catch (e) { return null; }
     }
     function safeSet(storage, key, val) {
-      try { storage.setItem(key, val); } catch (e) { /* quota / disabled */ }
+      try { window[storage].setItem(key, val); } catch (e) { /* quota / disabled */ }
     }
 
     /* ——— Language switcher ——— */
@@ -31,17 +31,20 @@
       });
 
       document.documentElement.lang = lang;
+    var menuLabel = { ka: 'მენიუ', en: 'Menu', ru: 'Меню' };
+    var menuToggle = document.getElementById('navToggle');
+    if (menuToggle) menuToggle.setAttribute('aria-label', menuLabel[lang]);
     // Match the browser tab and description to the selected language.
     var pageMetadata = {"ka":["MOKRI — IT მხარდაჭერა და IT მომსახურება თბილისში","MOKRI — IT მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის თბილისში: დისტანციური კომპიუტერული დახმარება, სერვერები, ქსელები და კიბერუსაფრთხოება."],"en":["MOKRI — IT Support & IT Services in Tbilisi","IT support for individuals and businesses in Tbilisi: remote computer assistance, servers, networks and cybersecurity."],"ru":["MOKRI — IT-поддержка и IT-услуги в Тбилиси","IT-поддержка частных лиц и бизнеса в Тбилиси: удалённая помощь с компьютерами, серверы, сети и кибербезопасность."]};
     if (pageMetadata[lang]) {
       document.title = pageMetadata[lang][0];
       document.querySelector('meta[name="description"]').setAttribute('content', pageMetadata[lang][1]);
     }
-      safeSet(localStorage, STORAGE_KEY, lang);
+      safeSet('localStorage', STORAGE_KEY, lang);
     }
 
     /* Restore saved language (before binding events to avoid flicker) */
-    const saved = safeGet(localStorage, STORAGE_KEY);
+    const saved = safeGet('localStorage', STORAGE_KEY);
     if (saved && ALLOWED_LANGS.includes(saved)) setLang(saved);
 
     /* Event delegation for language buttons (no inline onclick = better CSP) */
@@ -57,7 +60,10 @@
       const path = window.location.pathname.split('/').pop();
       const page = (path || 'index').replace(/\.html?$/i, '') || 'index';
       document.querySelectorAll('.header-nav-link[data-nav]').forEach(function(link) {
-        if (link.getAttribute('data-nav') === page) link.classList.add('active');
+        if (link.getAttribute('data-nav') === page) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      }
       });
     })();
 
@@ -93,7 +99,7 @@
 
       // Close on ESC
       document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && isOpen()) closeNav();
+        if (e.key === 'Escape' && isOpen()) { closeNav(); toggle.focus(); }
       });
 
       // Close on resize back to desktop
@@ -133,12 +139,12 @@
       }
 
       // If splash already seen this session, skip immediately
-      if (safeGet(sessionStorage, SPLASH_KEY)) {
+      if (safeGet('sessionStorage', SPLASH_KEY)) {
         splash.remove();
         document.body.classList.remove('splash-open');
         return;
       }
-      safeSet(sessionStorage, SPLASH_KEY, '1');
+      safeSet('sessionStorage', SPLASH_KEY, '1');
 
       let countInterval = null;
       let timer = null;

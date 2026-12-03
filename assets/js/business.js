@@ -23,6 +23,9 @@
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     document.documentElement.lang = lang;
+    var menuLabel = { ka: 'მენიუ', en: 'Menu', ru: 'Меню' };
+    var menuToggle = document.getElementById('navToggle');
+    if (menuToggle) menuToggle.setAttribute('aria-label', menuLabel[lang]);
     // Match the browser tab and description to the selected language.
     var pageMetadata = {"ka":["IT აუთსორსინგი და IT ინფრასტრუქტურა ბიზნესისთვის — MOKRI","IT მომსახურება მცირე და საშუალო ბიზნესისთვის: სერვერები, ქსელები, ვიდეოთვალთვალი, კიბერუსაფრთხოება, Cloud-მიგრაცია და IT Helpdesk."],"en":["Business IT Outsourcing & Infrastructure — MOKRI","IT services for small and medium businesses: servers, networks, CCTV, cybersecurity, cloud migration and IT helpdesk."],"ru":["IT-аутсорсинг и IT-инфраструктура для бизнеса — MOKRI","IT-услуги для малого и среднего бизнеса: серверы, сети, видеонаблюдение, кибербезопасность, облачная миграция и IT Helpdesk."]};
     if (pageMetadata[lang]) {
@@ -47,7 +50,10 @@
     var path = window.location.pathname.split('/').pop();
     var page = (path || 'index').replace(/\.html?$/i, '') || 'index';
     document.querySelectorAll('.header-nav-link[data-nav]').forEach(function(link) {
-      if (link.getAttribute('data-nav') === page) link.classList.add('active');
+      if (link.getAttribute('data-nav') === page) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      }
     });
   })();
 
@@ -79,7 +85,7 @@
       if (e.target.closest('a')) closeNav();
     });
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && isOpen()) closeNav();
+      if (e.key === 'Escape' && isOpen()) { closeNav(); toggle.focus(); }
     });
     var resizeTimer;
     window.addEventListener('resize', function() {

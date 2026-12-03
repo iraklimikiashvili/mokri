@@ -37,6 +37,9 @@ function sanitizeInput(str) {
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     document.documentElement.lang = lang;
+    var menuLabel = { ka: 'მენიუ', en: 'Menu', ru: 'Меню' };
+    var menuToggle = document.getElementById('navToggle');
+    if (menuToggle) menuToggle.setAttribute('aria-label', menuLabel[lang]);
     // Match the browser tab and description to the selected language.
     var pageMetadata = {"ka":["კომპიუტერის დახმარება და IT მხარდაჭერა — MOKRI","დისტანციური IT მხარდაჭერა ფიზიკური პირებისთვის: კომპიუტერის პრობლემები, პროგრამების ინსტალაცია, ვირუსების მოშორება, Wi-Fi და მონაცემთა დაცვა."],"en":["Computer Help & Remote IT Support — MOKRI","Remote IT support for individuals: computer troubleshooting, software installation, virus removal, Wi-Fi and data protection."],"ru":["Компьютерная помощь и удалённая IT-поддержка — MOKRI","Удалённая помощь частным лицам: проблемы с компьютером, установка программ, удаление вирусов, Wi-Fi и защита данных."]};
     if (pageMetadata[lang]) {
@@ -61,7 +64,10 @@ function sanitizeInput(str) {
     var path = window.location.pathname.split('/').pop();
     var page = (path || 'index').replace(/\.html?$/i, '') || 'index';
     document.querySelectorAll('.header-nav-link[data-nav]').forEach(function(link) {
-      if (link.getAttribute('data-nav') === page) link.classList.add('active');
+      if (link.getAttribute('data-nav') === page) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      }
     });
   })();
 
@@ -93,7 +99,7 @@ function sanitizeInput(str) {
       if (e.target.closest('a')) closeNav();
     });
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && isOpen()) closeNav();
+      if (e.key === 'Escape' && isOpen()) { closeNav(); toggle.focus(); }
     });
     var resizeTimer;
     window.addEventListener('resize', function() {

@@ -23,6 +23,9 @@
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     document.documentElement.lang = lang;
+    var menuLabel = { ka: 'მენიუ', en: 'Menu', ru: 'Меню' };
+    var menuToggle = document.getElementById('navToggle');
+    if (menuToggle) menuToggle.setAttribute('aria-label', menuLabel[lang]);
     // Match the browser tab and description to the selected language.
     var pageMetadata = {"ka":["ჩვენ შესახებ — MOKRI IT კომპანია თბილისში","გაიცანით MOKRI — თბილისში დაფუძნებული IT კომპანია, მისი გუნდი, ღირებულებები და ტექნოლოგიური მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის."],"en":["About MOKRI — IT Company in Tbilisi","Meet MOKRI, a Tbilisi-based IT company, its team, values and technology support for individuals and businesses."],"ru":["О компании MOKRI — IT-компания в Тбилиси","Познакомьтесь с MOKRI: IT-компанией в Тбилиси, её командой, принципами и технической поддержкой частных лиц и бизнеса."]};
     if (pageMetadata[lang]) {
@@ -47,7 +50,10 @@
     var path = window.location.pathname.split('/').pop();
     var page = (path || 'index').replace(/\.html?$/i, '') || 'index';
     document.querySelectorAll('.header-nav-link[data-nav]').forEach(function(link) {
-      if (link.getAttribute('data-nav') === page) link.classList.add('active');
+      if (link.getAttribute('data-nav') === page) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      }
     });
   })();
 
@@ -79,7 +85,7 @@
       if (e.target.closest('a')) closeNav();
     });
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && isOpen()) closeNav();
+      if (e.key === 'Escape' && isOpen()) { closeNav(); toggle.focus(); }
     });
     var resizeTimer;
     window.addEventListener('resize', function() {

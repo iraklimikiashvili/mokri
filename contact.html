@@ -550,35 +550,36 @@
       <div class="form-row">
         <div>
           <label for="cf-name" class="field-label"><span data-lang="ka" class="active">სახელი</span><span data-lang="en">Name</span><span data-lang="ru">Имя</span></label>
-          <input id="cf-name" name="name" class="field" type="text" autocomplete="name" required maxlength="80" aria-required="true">
-          <div class="form-error" data-error-for="cf-name"></div>
+          <input id="cf-name" aria-describedby="cf-name-error" name="name" class="field" type="text" autocomplete="name" required maxlength="80" aria-required="true">
+          <div id="cf-name-error" class="form-error" data-error-for="cf-name"></div>
         </div>
         <div>
           <label for="cf-phone" class="field-label"><span data-lang="ka" class="active">ტელეფონი</span><span data-lang="en">Phone</span><span data-lang="ru">Телефон</span></label>
-          <input id="cf-phone" name="phone" class="field" type="tel" autocomplete="tel" maxlength="40" placeholder="+995 ...">
-          <div class="form-error" data-error-for="cf-phone"></div>
+          <input id="cf-phone" aria-describedby="cf-phone-error" name="phone" class="field" type="tel" autocomplete="tel" maxlength="40" placeholder="+995 ...">
+          <div id="cf-phone-error" class="form-error" data-error-for="cf-phone"></div>
         </div>
       </div>
 
       <div>
         <label for="cf-email" class="field-label"><span data-lang="ka" class="active">ელ-ფოსტა</span><span data-lang="en">Email</span><span data-lang="ru">Эл. почта</span></label>
-        <input id="cf-email" name="email" class="field" type="email" autocomplete="email" required maxlength="120" aria-required="true">
-        <div class="form-error" data-error-for="cf-email"></div>
+        <input id="cf-email" aria-describedby="cf-email-error" name="email" class="field" type="email" autocomplete="email" required maxlength="120" aria-required="true">
+        <div id="cf-email-error" class="form-error" data-error-for="cf-email"></div>
       </div>
 
       <div>
         <label for="cf-message" class="field-label"><span data-lang="ka" class="active">შეტყობინება</span><span data-lang="en">Message</span><span data-lang="ru">Сообщение</span></label>
-        <textarea id="cf-message" name="message" class="field" rows="6" required maxlength="2000" aria-required="true"></textarea>
-        <div class="form-error" data-error-for="cf-message"></div>
+        <textarea id="cf-message" aria-describedby="cf-message-error" name="message" class="field" rows="6" required maxlength="2000" aria-required="true"></textarea>
+        <div id="cf-message-error" class="form-error" data-error-for="cf-message"></div>
       </div>
 
       <div>
-        <button type="submit" class="submit-btn">
-          <span data-lang="ka" class="active">გაგზავნა</span><span data-lang="en">Send</span><span data-lang="ru">Отправить</span>
+        <button type="submit" class="submit-btn" disabled>
+          <span data-lang="ka" class="active">ელფოსტის მომზადება</span><span data-lang="en">Prepare email</span><span data-lang="ru">Подготовить письмо</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
       </div>
 
+      <p id="formDeliveryNote" class="contact-sub"><span data-lang="ka" class="active">ფორმა მოამზადებს წერილს თქვენს საფოსტო პროგრამაში. წერილი თავად უნდა გაგზავნოთ.</span><span data-lang="en">The form prepares an email in your mail app. You must send it yourself.</span><span data-lang="ru">Форма подготовит письмо в вашей почтовой программе. Отправить его нужно самостоятельно.</span></p>
       <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
     </form>
   </div>
@@ -613,6 +614,6 @@
   </div>
 </footer>
 
-<script src="assets/js/contact.js?v=8"></script>
+<script src="assets/js/contact.js?v=9"></script>
 </body>
 </html>
