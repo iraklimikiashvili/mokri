@@ -1,0 +1,41 @@
+/* Shared MOKRI design system */
+:root{--header-h:72px;--footer-h:auto;--bg:#0A1728;--blue:#4D9BFD;--white:#FEFEFE;--white-dim:#c4cfdf;--border:rgba(77,155,253,.24);--font-ui:'Noto Sans Georgian',system-ui,-apple-system,'Segoe UI',sans-serif;--radius:14px;--space:24px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+body{height:auto;min-height:100vh;min-height:100dvh;overflow-y:auto;overflow-x:clip;display:flex;flex-direction:column;font-family:var(--font-ui);font-size:16px;line-height:1.65;padding-top:var(--header-h)}
+body.nav-open{overflow:hidden}
+main{flex:1;min-width:0;width:100%}
+main:focus{outline:none}
+.lang-bar{height:var(--header-h)}
+.lang-bar-logo,.hero-brand{font-family:'Orbitron',var(--font-ui)}
+.header-nav-link,.lang-btn,.hero-title,.section-title,.hero-desc,.hero-tagline,.audience-title,.audience-list li span,.audience-link,.svc-title,.svc-desc,.why-title,.why-desc,.val-title,.val-desc,.mission-text,.t-name,.t-role,.step-title,.step-desc,.contact-label,.contact-value,.contact-sub,.field,.field-label,.submit-btn,.btn-primary,.btn-outline,.cta-text-block,.cta-action,footer{font-family:var(--font-ui)}
+.header-nav-link{font-size:13px;padding:8px 12px;min-height:44px;display:flex;align-items:center}
+.lang-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:36px;min-width:36px;font-size:11px;letter-spacing:0;padding:6px 9px}
+.nav-toggle{min-width:44px;min-height:44px}
+.hero-title{font-size:clamp(30px,4vw,48px);font-weight:700;letter-spacing:-.025em;line-height:1.2;text-wrap:balance}
+.section-title{font-size:clamp(25px,3vw,36px);font-weight:700;letter-spacing:-.015em;line-height:1.3;text-wrap:balance}
+.hero-desc{font-size:clamp(16px,1.4vw,18px);font-style:normal;line-height:1.7;max-width:680px}
+.hero-tagline{letter-spacing:.06em;line-height:1.5}
+.audience-title{font-size:19px;line-height:1.4}
+.audience-list li span,.svc-desc,.why-desc,.val-desc,.step-desc{font-size:15px;line-height:1.65}
+.audience-card,.svc-card,.val-card,.t-card,.contact-card{opacity:1;transform:none;border-radius:var(--radius);min-width:0}
+.audience-card{padding:var(--space)}.audience-actions{margin-top:auto}
+.audience-link,.btn-primary,.btn-outline,.cta-action,.submit-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.services-grid,.audiences-inner,.contacts-grid,.values-grid,.team-grid{align-items:stretch}
+.svc-card,.contact-card{overflow-wrap:anywhere}
+:focus-visible{outline:2px solid #8ec4ff;outline-offset:4px}
+.skip-link{position:fixed;top:8px;left:8px;z-index:2000;background:#FEFEFE;color:#0A1728;padding:12px 16px;border-radius:8px;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+footer{height:auto;min-height:96px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.footer-info{font-size:14px;color:var(--white-dim);margin:0}.footer-info a,.form-note a{color:#8ec4ff}
+.footer-social a{width:44px;height:44px}
+.external-icon{margin-left:4px;opacity:.7}.accent-text{color:var(--blue)}.static-contact{cursor:default}
+.form-note{font-size:14px;color:var(--white-dim);line-height:1.6}
+.home-page .hero{min-height:clamp(330px,48vh,520px);padding:40px 24px}
+.home-page .audiences{padding:16px 24px 40px}.home-page .hero-cta{margin-top:24px}
+.home-page .hero-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;background:var(--blue);color:var(--bg);font-weight:700;border-radius:10px;text-decoration:none}
+.home-page .hero-cta a:hover{background:#8ec4ff}
+.nav-backdrop{top:var(--header-h)}.hero-logo path{opacity:1}
+.audience-list li span{color:var(--white-dim)}
+@media(max-width:900px){html.js .header-nav{visibility:hidden}html.js .lang-bar.is-open .header-nav{visibility:visible}html:not(.js) body{padding-top:0}html:not(.js) .lang-bar{position:relative;height:auto;display:flex;flex-wrap:wrap;padding:12px}html:not(.js) .header-nav{position:static;transform:none;opacity:1;pointer-events:auto;visibility:visible;max-height:none;width:100%;order:3}html:not(.js) .nav-toggle{display:none}.header-nav-link{font-size:15px}.lang-bar{gap:8px}.header-nav{top:var(--header-h)}}
+@media(max-width:480px){.lang-btn{min-width:30px;padding:6px 5px;font-size:10px}.lang-bar-logo{font-size:19px;letter-spacing:3px}.home-page .hero{min-height:310px;padding:32px 16px}.home-page .audiences{padding:12px 16px 32px}.hero-title{font-size:clamp(26px,7vw,36px)}.audience-card{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
