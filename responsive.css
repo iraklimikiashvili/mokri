@@ -358,3 +358,100 @@ footer {
 @media (max-width: 360px) {
   .lang-btn { font-size: 9px; letter-spacing: 0.025em; }
 }
+
+/* ——— STAGE 3: VISUAL CONSISTENCY ——— */
+/* Shared visual details; retain the original palette, content and page structure. */
+:root {
+  --mokri-card-radius: 14px;
+  --mokri-card-surface: linear-gradient(145deg, rgba(77,155,253,0.08) 0%, rgba(254,254,254,0.03) 100%);
+  --mokri-card-accent: rgba(77,155,253,0.35);
+  --mokri-icon-surface: linear-gradient(135deg, rgba(77,155,253,0.22) 0%, rgba(77,155,253,0.08) 100%);
+  --mokri-icon-border: rgba(77,155,253,0.45);
+  --mokri-button-radius: 6px;
+}
+
+/* Match the home page cards to the existing service-card visual language. */
+:is(.audience-card, .svc-card, .step, .why-item, .val-card, .t-card, .contact-card) {
+  background: var(--mokri-card-surface);
+  border-color: var(--border);
+  border-top-color: var(--mokri-card-accent);
+  border-radius: var(--mokri-card-radius);
+}
+
+/* Keep the original home-card height and its existing animated accent. */
+.audience-card:hover {
+  border-color: rgba(77,155,253,0.55);
+  border-top-color: var(--blue);
+}
+
+/* Same icon treatment across sections; preserve the compact home tiles
+   and circular team avatars. Do not change the actual SVG artwork. */
+:is(.audience-icon, .svc-icon, .val-icon, .contact-icon, .t-avatar) {
+  background: var(--mokri-icon-surface);
+  border-color: var(--mokri-icon-border);
+}
+
+:is(.svc-icon, .val-icon, .contact-icon) {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+:is(.svc-icon, .val-icon, .contact-icon) svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Match inner-page glow and divider styling while retaining their heights. */
+.hero:has(> .section-title-wrap) .hero-glow {
+  width: 700px;
+  height: 500px;
+  right: -100px;
+}
+
+.section-divider { max-width: 880px; }
+.section-divider-dot {
+  background: var(--blue);
+  box-shadow: 0 0 14px rgba(77,155,253,0.95);
+}
+
+/* A common content width on larger displays; existing columns and
+   stage-one spacing rules remain unchanged. */
+:is(.services-grid, .steps-grid, .why-grid, .values-grid, .team-grid, .contacts-grid) {
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+/* The orange action and outlined secondary buttons keep their original
+   colors and effects, but use the same dimensions on inner pages. */
+:is(.btn-primary, .btn-outline, .cta-action, .submit-btn) {
+  border-radius: var(--mokri-button-radius);
+  min-height: 46px;
+  padding: 12px 28px;
+  gap: 10px;
+  justify-content: center;
+  text-align: center;
+  max-width: 100%;
+}
+
+.audience-cta { border-radius: var(--mokri-button-radius); }
+
+/* Subtle shared accent for the existing call-to-action sections. */
+.cta-section {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(77,155,253,0.06), transparent 72%);
+}
+
+/* Maintain the existing layout of the contact form and its error states. */
+.field { border-radius: 8px; }
+
+@media (max-width: 560px) {
+  :is(.btn-primary, .btn-outline, .cta-action, .submit-btn) {
+    padding-inline: 20px;
+  }
+
+  .hero:has(> .section-title-wrap) .hero-glow {
+    width: min(700px, 140vw);
+    right: -50px;
+  }
+}
