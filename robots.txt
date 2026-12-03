@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://mokri.ge/sitemap.xml
