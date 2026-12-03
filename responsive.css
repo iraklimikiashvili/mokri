@@ -670,3 +670,131 @@ body:has(> .audiences) > .hero {
   .splash-panel { padding: 12px; }
   .hero:has(> .section-title-wrap) { min-height: auto; padding-block: 32px; }
 }
+
+/* ——— STAGE 5: MOTION AND INTERACTION ——— */
+/* Shared motion timing, without changing layout or the original brand effects. */
+:root {
+  --mokri-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mokri-motion-fast: 180ms;
+  --mokri-motion-normal: 280ms;
+  --mokri-motion-reveal: 480ms;
+}
+
+/* Content stays visible by default, even without JavaScript or IntersectionObserver. */
+:is(.audience-card, .svc-card, .step, .why-item, .val-card, .t-card, .contact-card) {
+  opacity: 1;
+  transform: none;
+  transition: transform var(--mokri-motion-normal) var(--mokri-motion-ease),
+    border-color var(--mokri-motion-normal) ease,
+    box-shadow var(--mokri-motion-normal) ease;
+  transition-delay: 0s;
+}
+
+.audience-card:nth-child(2) { transition-delay: 0s; }
+
+@keyframes mokriCardReveal {
+  from { opacity: 0.35; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mokri-revealed {
+    animation: mokriCardReveal var(--mokri-motion-reveal) var(--mokri-motion-ease);
+  }
+
+  /* Keep the original logo build visible after the five-second splash. */
+  body.splash-open .hero-logo svg,
+  body.splash-open .hero-logo path {
+    animation-play-state: paused;
+  }
+
+  .hero-logo svg {
+    animation-duration: 5s;
+    animation-iteration-count: 2;
+  }
+}
+
+/* Smooth transitions without animating all CSS properties. */
+.header-nav-link {
+  transition: color var(--mokri-motion-fast) ease,
+    background-color var(--mokri-motion-fast) ease,
+    border-color var(--mokri-motion-fast) ease;
+}
+
+.lang-btn {
+  transition: background-color var(--mokri-motion-fast) ease,
+    color var(--mokri-motion-fast) ease;
+}
+
+:is(.btn-primary, .btn-outline, .audience-cta, .cta-action, .submit-btn) {
+  transition: transform var(--mokri-motion-fast) var(--mokri-motion-ease),
+    box-shadow var(--mokri-motion-normal) ease,
+    border-color var(--mokri-motion-fast) ease,
+    color var(--mokri-motion-fast) ease,
+    background-color var(--mokri-motion-fast) ease;
+}
+
+:is(.btn-primary, .audience-cta, .cta-action, .submit-btn)::before {
+  transition-duration: 550ms;
+}
+
+:is(.btn-primary, .btn-outline, .audience-cta, .cta-action, .submit-btn, .float-btn):active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Avoid sticky hover movement on touchscreens. */
+@media (hover: none), (pointer: coarse) {
+  :is(.audience-card, .svc-card, .step, .why-item, .val-card, .t-card, .contact-card):hover {
+    transform: none !important;
+  }
+  .audience-card:hover .audience-icon,
+  .audience-card:hover .audience-icon svg,
+  .hero-logo:hover svg,
+  .float-btn:hover {
+    transform: none;
+  }
+  :is(.btn-primary, .audience-cta, .cta-action, .submit-btn):hover::before {
+    transition: none;
+    transform: translateX(-110%);
+  }
+}
+
+@media (max-width: 900px) {
+  .header-nav {
+    transition: transform var(--mokri-motion-normal) var(--mokri-motion-ease),
+      opacity var(--mokri-motion-fast) ease,
+      visibility 0s linear var(--mokri-motion-normal);
+  }
+
+  .lang-bar.is-open .header-nav {
+    transition-delay: 0s;
+  }
+
+  .nav-backdrop { transition-duration: var(--mokri-motion-fast); }
+}
+
+/* Honor system motion preferences while preserving navigation and layout. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  :is(.mokri-revealed, .hero-logo svg, .hero-logo path, .splash-inner, .splash-panel,
+      .splash-divider-dot, .splash-countdown-number) {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  :is(.audience-card, .svc-card, .step, .why-item, .val-card, .t-card, .contact-card):hover,
+  :is(.btn-primary, .btn-outline, .audience-cta, .cta-action, .submit-btn, .float-btn):active,
+  .float-btn:hover,
+  .hero-logo:hover svg,
+  .audience-card:hover .audience-icon,
+  .audience-card:hover .audience-icon svg {
+    transform: none !important;
+  }
+}
