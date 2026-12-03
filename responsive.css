@@ -185,3 +185,176 @@ footer {
   footer { padding-inline: 12px; }
   .footer-social { gap: 10px; }
 }
+
+/* ——— STAGE 2: TYPOGRAPHY ——— */
+/* Preserve the brand typeface; use script-appropriate fonts for translated text. */
+:root {
+  --mokri-display-font: 'Orbitron', 'Noto Sans', sans-serif;
+  --mokri-ui-font: 'Noto Sans Georgian', 'Noto Sans', sans-serif;
+  --mokri-copy-font: 'EB Garamond', Georgia, serif;
+  --mokri-display-weight: 900;
+  --mokri-heading-tracking: 0.055em;
+  --mokri-label-tracking: 0.09em;
+}
+
+:root[lang="ka"] {
+  --mokri-display-font: 'Noto Sans Georgian', sans-serif;
+  --mokri-copy-font: 'Noto Sans Georgian', sans-serif;
+  --mokri-display-weight: 700;
+  --mokri-heading-tracking: 0.015em;
+  --mokri-label-tracking: 0.025em;
+}
+
+:root[lang="ru"] {
+  --mokri-display-font: 'Noto Sans', sans-serif;
+  --mokri-ui-font: 'Noto Sans', 'Noto Sans Georgian', sans-serif;
+  --mokri-display-weight: 700;
+  --mokri-heading-tracking: 0.02em;
+  --mokri-label-tracking: 0.035em;
+}
+
+/* Navigation: retain the original header dimensions and responsive layout. */
+.header-nav-link {
+  font-family: var(--mokri-ui-font);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.header-nav-link.shop-link {
+  font-family: 'Orbitron', 'Noto Sans', sans-serif;
+  font-weight: 700;
+}
+
+.lang-btn {
+  font-family: 'Noto Sans', 'Noto Sans Georgian', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.lang-btn[data-lang-set="ka"] {
+  font-family: 'Noto Sans Georgian', 'Noto Sans', sans-serif;
+}
+
+/* The MOKRI wordmark and splash screen typography are not overridden. */
+:is(.hero-title, .section-title) {
+  font-family: var(--mokri-display-font);
+  font-weight: var(--mokri-display-weight);
+  letter-spacing: var(--mokri-heading-tracking);
+  line-height: 1.25;
+}
+
+.hero-tagline {
+  font-family: var(--mokri-display-font);
+  font-weight: 700;
+  letter-spacing: var(--mokri-label-tracking);
+  line-height: 1.4;
+}
+
+.hero-desc {
+  font-family: var(--mokri-copy-font);
+  line-height: 1.65;
+}
+
+.hero:has(> .section-title-wrap) .hero-desc {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+:root[lang="ka"] .hero-desc {
+  font-style: normal;
+}
+
+/* Card titles and descriptive copy have a consistent reading hierarchy. */
+:is(.svc-name, .step-title, .why-title, .val-title, .t-role, .contact-label) {
+  font-family: var(--mokri-ui-font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+}
+
+:is(.svc-desc, .step-text, .why-text, .val-desc, .t-desc, .cta-text-block p) {
+  font-family: var(--mokri-copy-font);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.mission-text {
+  font-family: var(--mokri-copy-font);
+  line-height: 1.8;
+}
+
+.audience-title {
+  font-family: var(--mokri-ui-font);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.audience-list li span[data-lang] {
+  font-family: var(--mokri-ui-font);
+  line-height: 1.5;
+}
+
+:is(.audience-link, .audience-cta) {
+  font-family: var(--mokri-ui-font);
+  letter-spacing: 0.025em;
+}
+
+/* Keep the original button shapes, colors and animation. */
+:is(.btn-primary, .btn-outline, .cta-action, .submit-btn) {
+  font-family: var(--mokri-display-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--mokri-label-tracking);
+  line-height: 1.4;
+}
+
+.cta-text-block h3 {
+  font-family: var(--mokri-display-font);
+  font-weight: var(--mokri-display-weight);
+  letter-spacing: var(--mokri-heading-tracking);
+  line-height: 1.4;
+}
+
+:is(.field-label, .hours-block-label) {
+  font-family: var(--mokri-ui-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.4;
+}
+
+:is(.contact-value, .hours-block-value) {
+  font-family: var(--mokri-copy-font);
+  line-height: 1.5;
+}
+
+:is(.contact-sub, .form-error, .form-status) {
+  font-family: var(--mokri-ui-font);
+  line-height: 1.5;
+}
+
+.contact-sub { font-size: 13px; }
+
+:is(.field, textarea.field) {
+  font-family: var(--mokri-ui-font);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  :is(.hero-title, .section-title) { letter-spacing: 0.02em; }
+  .hero:has(> .section-title-wrap) .hero-desc { font-size: 15px; }
+  :is(.svc-desc, .step-text, .why-text, .val-desc, .t-desc, .cta-text-block p) { font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+  .lang-btn { font-size: 9px; letter-spacing: 0.04em; }
+}
+
+@media (max-width: 360px) {
+  .lang-btn { font-size: 9px; letter-spacing: 0.025em; }
+}
