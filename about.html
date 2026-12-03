@@ -10,7 +10,41 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>ჩვენს შესახებ — MOKRI IT</title>
+
+<!-- Stage 7: search metadata; Georgian is the default crawlable language. -->
+<title>ჩვენ შესახებ — MOKRI IT კომპანია თბილისში</title>
+<meta name="description" content="გაიცანით MOKRI — თბილისში დაფუძნებული IT კომპანია, მისი გუნდი, ღირებულებები და ტექნოლოგიური მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის.">
+<link rel="canonical" href="https://mokri.ge/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOKRI">
+<meta property="og:url" content="https://mokri.ge/about.html">
+<meta property="og:title" content="ჩვენ შესახებ — MOKRI IT კომპანია თბილისში">
+<meta property="og:description" content="გაიცანით MOKRI — თბილისში დაფუძნებული IT კომპანია, მისი გუნდი, ღირებულებები და ტექნოლოგიური მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის.">
+<meta property="og:locale" content="ka_GE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ჩვენ შესახებ — MOKRI IT კომპანია თბილისში">
+<meta name="twitter:description" content="გაიცანით MOKRI — თბილისში დაფუძნებული IT კომპანია, მისი გუნდი, ღირებულებები და ტექნოლოგიური მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://mokri.ge/about.html#webpage",
+      "url": "https://mokri.ge/about.html",
+      "name": "ჩვენ შესახებ — MOKRI IT კომპანია თბილისში",
+      "description": "გაიცანით MOKRI — თბილისში დაფუძნებული IT კომპანია, მისი გუნდი, ღირებულებები და ტექნოლოგიური მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის.",
+      "inLanguage": "ka",
+      "isPartOf": {
+        "@id": "https://mokri.ge/#website"
+      },
+      "about": {
+        "@id": "https://mokri.ge/#organization"
+      }
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -623,6 +657,12 @@
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     document.documentElement.lang = lang;
+    // Match the browser tab and description to the selected language.
+    var pageMetadata = {"ka":["ჩვენ შესახებ — MOKRI IT კომპანია თბილისში","გაიცანით MOKRI — თბილისში დაფუძნებული IT კომპანია, მისი გუნდი, ღირებულებები და ტექნოლოგიური მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის."],"en":["About MOKRI — IT Company in Tbilisi","Meet MOKRI, a Tbilisi-based IT company, its team, values and technology support for individuals and businesses."],"ru":["О компании MOKRI — IT-компания в Тбилиси","Познакомьтесь с MOKRI: IT-компанией в Тбилиси, её командой, принципами и технической поддержкой частных лиц и бизнеса."]};
+    if (pageMetadata[lang]) {
+      document.title = pageMetadata[lang][0];
+      document.querySelector('meta[name="description"]').setAttribute('content', pageMetadata[lang][1]);
+    }
     safeSet('mokri-lang', lang);
   }
 

@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0A1728">
-<meta name="description" content="MOKRI — IT Solutions, Support & Innovation. ციფრული ცხოვრებისა და ბიზნესის სანდო ტექნიკური პარტნიორი.">
 <meta name="format-detection" content="telephone=no">
 
 <!-- Security headers (note: HTTP headers from the server are stronger than meta-equiv; keep these as defense in depth) -->
@@ -15,16 +14,61 @@
 <meta name="robots" content="index, follow">
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<!-- Stage 7: search metadata; Georgian is the default crawlable language. -->
+<title>MOKRI — IT მხარდაჭერა და IT მომსახურება თბილისში</title>
+<meta name="description" content="MOKRI — IT მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის თბილისში: დისტანციური კომპიუტერული დახმარება, სერვერები, ქსელები და კიბერუსაფრთხოება.">
 <link rel="canonical" href="https://mokri.ge/">
-
-<!-- Open Graph (basic) -->
-<meta property="og:title" content="MOKRI — IT Solutions">
-<meta property="og:description" content="ციფრული ცხოვრებისა და ბიზნესის სანდო ტექნიკური პარტნიორი.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="MOKRI">
+<meta property="og:url" content="https://mokri.ge/">
+<meta property="og:title" content="MOKRI — IT მხარდაჭერა და IT მომსახურება თბილისში">
+<meta property="og:description" content="MOKRI — IT მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის თბილისში: დისტანციური კომპიუტერული დახმარება, სერვერები, ქსელები და კიბერუსაფრთხოება.">
 <meta property="og:locale" content="ka_GE">
-
-<title>MOKRI — IT Solutions</title>
-
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MOKRI — IT მხარდაჭერა და IT მომსახურება თბილისში">
+<meta name="twitter:description" content="MOKRI — IT მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის თბილისში: დისტანციური კომპიუტერული დახმარება, სერვერები, ქსელები და კიბერუსაფრთხოება.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mokri.ge/#organization",
+      "name": "MOKRI",
+      "url": "https://mokri.ge/",
+      "description": "MOKRI — IT მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის თბილისში: დისტანციური კომპიუტერული დახმარება, სერვერები, ქსელები და კიბერუსაფრთხოება."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mokri.ge/#website",
+      "url": "https://mokri.ge/",
+      "name": "MOKRI",
+      "publisher": {
+        "@id": "https://mokri.ge/#organization"
+      },
+      "inLanguage": [
+        "ka",
+        "en",
+        "ru"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mokri.ge/#webpage",
+      "url": "https://mokri.ge/",
+      "name": "MOKRI — IT მხარდაჭერა და IT მომსახურება თბილისში",
+      "description": "MOKRI — IT მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის თბილისში: დისტანციური კომპიუტერული დახმარება, სერვერები, ქსელები და კიბერუსაფრთხოება.",
+      "inLanguage": "ka",
+      "isPartOf": {
+        "@id": "https://mokri.ge/#website"
+      },
+      "about": {
+        "@id": "https://mokri.ge/#organization"
+      }
+    }
+  ]
+}
+</script>
 <!-- Performance: preconnect for Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1511,6 +1555,12 @@
       });
 
       document.documentElement.lang = lang;
+    // Match the browser tab and description to the selected language.
+    var pageMetadata = {"ka":["MOKRI — IT მხარდაჭერა და IT მომსახურება თბილისში","MOKRI — IT მხარდაჭერა ფიზიკური პირებისა და ბიზნესისთვის თბილისში: დისტანციური კომპიუტერული დახმარება, სერვერები, ქსელები და კიბერუსაფრთხოება."],"en":["MOKRI — IT Support & IT Services in Tbilisi","IT support for individuals and businesses in Tbilisi: remote computer assistance, servers, networks and cybersecurity."],"ru":["MOKRI — IT-поддержка и IT-услуги в Тбилиси","IT-поддержка частных лиц и бизнеса в Тбилиси: удалённая помощь с компьютерами, серверы, сети и кибербезопасность."]};
+    if (pageMetadata[lang]) {
+      document.title = pageMetadata[lang][0];
+      document.querySelector('meta[name="description"]').setAttribute('content', pageMetadata[lang][1]);
+    }
       safeSet(localStorage, STORAGE_KEY, lang);
     }
 

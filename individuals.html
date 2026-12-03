@@ -10,7 +10,41 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>ფიზიკური პირები — MOKRI IT</title>
+
+<!-- Stage 7: search metadata; Georgian is the default crawlable language. -->
+<title>კომპიუტერის დახმარება და IT მხარდაჭერა — MOKRI</title>
+<meta name="description" content="დისტანციური IT მხარდაჭერა ფიზიკური პირებისთვის: კომპიუტერის პრობლემები, პროგრამების ინსტალაცია, ვირუსების მოშორება, Wi-Fi და მონაცემთა დაცვა.">
+<link rel="canonical" href="https://mokri.ge/individuals.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOKRI">
+<meta property="og:url" content="https://mokri.ge/individuals.html">
+<meta property="og:title" content="კომპიუტერის დახმარება და IT მხარდაჭერა — MOKRI">
+<meta property="og:description" content="დისტანციური IT მხარდაჭერა ფიზიკური პირებისთვის: კომპიუტერის პრობლემები, პროგრამების ინსტალაცია, ვირუსების მოშორება, Wi-Fi და მონაცემთა დაცვა.">
+<meta property="og:locale" content="ka_GE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="კომპიუტერის დახმარება და IT მხარდაჭერა — MOKRI">
+<meta name="twitter:description" content="დისტანციური IT მხარდაჭერა ფიზიკური პირებისთვის: კომპიუტერის პრობლემები, პროგრამების ინსტალაცია, ვირუსების მოშორება, Wi-Fi და მონაცემთა დაცვა.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://mokri.ge/individuals.html#webpage",
+      "url": "https://mokri.ge/individuals.html",
+      "name": "კომპიუტერის დახმარება და IT მხარდაჭერა — MOKRI",
+      "description": "დისტანციური IT მხარდაჭერა ფიზიკური პირებისთვის: კომპიუტერის პრობლემები, პროგრამების ინსტალაცია, ვირუსების მოშორება, Wi-Fi და მონაცემთა დაცვა.",
+      "inLanguage": "ka",
+      "isPartOf": {
+        "@id": "https://mokri.ge/#website"
+      },
+      "about": {
+        "@id": "https://mokri.ge/#organization"
+      }
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -840,6 +874,12 @@ function sanitizeInput(str) {
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
     document.documentElement.lang = lang;
+    // Match the browser tab and description to the selected language.
+    var pageMetadata = {"ka":["კომპიუტერის დახმარება და IT მხარდაჭერა — MOKRI","დისტანციური IT მხარდაჭერა ფიზიკური პირებისთვის: კომპიუტერის პრობლემები, პროგრამების ინსტალაცია, ვირუსების მოშორება, Wi-Fi და მონაცემთა დაცვა."],"en":["Computer Help & Remote IT Support — MOKRI","Remote IT support for individuals: computer troubleshooting, software installation, virus removal, Wi-Fi and data protection."],"ru":["Компьютерная помощь и удалённая IT-поддержка — MOKRI","Удалённая помощь частным лицам: проблемы с компьютером, установка программ, удаление вирусов, Wi-Fi и защита данных."]};
+    if (pageMetadata[lang]) {
+      document.title = pageMetadata[lang][0];
+      document.querySelector('meta[name="description"]').setAttribute('content', pageMetadata[lang][1]);
+    }
     safeSet('mokri-lang', lang);
   }
 
