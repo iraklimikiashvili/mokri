@@ -822,3 +822,124 @@ body:has(> .audiences) > .hero {
     -webkit-backdrop-filter: none;
   }
 }
+
+/* ——— FINAL SYMMETRY PASS ——— */
+/* One optical axis for headings, reading columns, and paired actions. */
+.hero > .hero-desc {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}
+body:has(> .audiences) > .hero > .hero-desc { max-width: 580px; }
+.hero:has(> .section-title-wrap) > .section-title-wrap {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto 28px;
+}
+.hero:has(> .section-title-wrap) > .hero-glow {
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, -50%);
+}
+.hero:has(> .section-title-wrap) > .hero-desc { margin-bottom: 0; }
+.hero:has(> .hero-cta) > .hero-desc { margin-bottom: 32px; }
+
+.hero-cta:has(> .btn-outline) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 600px);
+  gap: 16px;
+  align-items: stretch;
+}
+.hero-cta:has(> .btn-outline) > :is(.btn-primary, .btn-outline) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px 16px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Identical action columns in the two homepage cards. */
+.audiences-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.audience-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: stretch;
+  gap: 12px;
+}
+.audience-actions > .audience-cta {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.audience-actions > .audience-link { min-width: 0; }
+.audience-actions > .audience-cta > svg { flex-shrink: 0; }
+
+/* Use the same centered CTA hierarchy on the three service/about pages. */
+.cta-inner { flex-direction: column; gap: 24px; align-items: center; }
+.cta-text-block { text-align: center; width: 100%; max-width: 760px; }
+.cta-inner > .btn-primary { width: min(100%, 290px); }
+.cta-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 600px);
+  margin: 24px auto 0;
+  gap: 16px;
+}
+.cta-actions > .cta-action { width: 100%; min-width: 0; overflow-wrap: anywhere; }
+
+/* Equal-width hour cells prevent orphaned separators on wrap. */
+.hours-inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+}
+.hours-divider { display: none; }
+.hours-block { min-width: 0; justify-content: center; padding: 8px 12px; overflow-wrap: anywhere; }
+.hours-block:not(:last-child) { border-right: 1px solid var(--border); }
+
+footer { height: auto; min-height: 68px; }
+.footer-social {
+  display: grid;
+  grid-template-columns: repeat(6, 34px);
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.footer-social > a { flex-shrink: 0; }
+
+@media (min-width: 1600px) {
+  .hero > .hero-desc,
+  body:has(> .audiences) > .hero > .hero-desc { max-width: 760px; }
+}
+@media (max-width: 900px) {
+  .hours-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 0; }
+  .hours-block:not(:last-child) { border-right: 0; }
+  .hours-block:nth-of-type(4n + 1) { border-right: 1px solid var(--border); }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .audience-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .audiences-inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .hero:has(> .section-title-wrap) > .section-title-wrap { margin-bottom: 24px; }
+  .hero:has(> .hero-cta) > .hero-desc { margin-bottom: 24px; }
+  .hero-cta:has(> .btn-outline), .cta-actions { grid-template-columns: minmax(0, 1fr); width: min(100%, 320px); gap: 12px; }
+}
+@media (max-width: 480px) {
+  .audience-actions { grid-template-columns: minmax(0, 1fr); }
+  .audience-actions > .audience-link { justify-content: center; }
+  .footer-social { gap: 10px; }
+}
+@media (max-width: 300px) {
+  .footer-social { grid-template-columns: repeat(3, 34px); }
+}
