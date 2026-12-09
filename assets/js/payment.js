@@ -149,7 +149,7 @@ function sanitizeInput(str) {
     limited:['მეტისმეტად ბევრი მცდელობა. მოგვიანებით სცადეთ.','Too many attempts. Try again later.','Слишком много попыток. Повторите позже.'],
     expired:['სესიის ვადა ამოიწურა. დაიწყეთ თავიდან.','Session expired. Start again.','Срок действия сессии истёк. Начните заново.']
   };
-  let ready = false, stage = 0, busy = false, enabledMethods = new Set(), lastMessage = '', amount = null;
+  let ready = false, verificationOnly = true, stage = 0, busy = false, enabledMethods = new Set(), lastMessage = '', amount = null;
   function langIndex() { return ({ka:0,en:1,ru:2})[document.documentElement.lang] ?? 0; }
   function renderMessage() {
     feedback.textContent = lastMessage ? messages[lastMessage][langIndex()] : '';
@@ -161,6 +161,9 @@ function sanitizeInput(str) {
     fields.forEach((f,i) => { f.disabled = !ready || busy || stage !== i; });
     methods.forEach(m => { m.disabled = !ready || !enabledMethods.has(m.value); });
     notice.hidden = ready;
+    get('checkout-payment').querySelector('button[type="submit"]').disabled = verificationOnly || !enabledMethods.size;
+    get('checkout-bank-unavailable').hidden = !verificationOnly;
+    if (stage === 2) fields[2].disabled = !ready || busy;
     renderMessage();
   }
   async function request(path, data) {
@@ -211,7 +214,7 @@ function sanitizeInput(str) {
       if (!Number.isSafeInteger(data.amountTetrit) || data.amountTetrit <= 0 || data.currency !== 'GEL') throw new Error('Missing authoritative amount');
       if (!Array.isArray(data.methods)) throw new Error('Missing payment options');
       enabledMethods = new Set(data.methods.filter(x => allowed.has(x) && enabledMethods.has(x)));
-      if (!enabledMethods.size) throw new Error('No payment options');
+      if (!enabledMethods.size && !verificationOnly) throw new Error('No payment options');
       amount = data.amountTetrit;
       get('checkout-code').value = ''; stage = 2; tell('verified');
     });
@@ -225,7 +228,7 @@ function sanitizeInput(str) {
   });
   payment.addEventListener('submit', e => {
     e.preventDefault();
-    if (!ready || stage !== 2 || busy || !payment.reportValidity()) return;
+    if (!ready || verificationOnly || stage !== 2 || busy || !payment.reportValidity()) return;
     const choice = methods.find(m => m.checked && !m.disabled);
     if (!choice || !enabledMethods.has(choice.value)) return;
     perform(async () => {
@@ -240,7 +243,8 @@ function sanitizeInput(str) {
   request('config').then(data => {
     if (data.ready !== true || !Array.isArray(data.methods)) return;
     enabledMethods = new Set(data.methods.filter(x => allowed.has(x)));
-    ready = enabledMethods.size > 0;
+    verificationOnly = data.verificationOnly === true;
+    ready = verificationOnly || enabledMethods.size > 0;
     render();
   }).catch(() => { ready = false; render(); });
 })();
