@@ -1135,58 +1135,111 @@
 </style>
 <link rel="stylesheet" href="responsive.css?v=10">
 <style>
-/* MOKRI homepage: matched audience cards, responsive action hierarchy. */
-.audiences { padding: clamp(16px, 2.4vw, 36px) clamp(14px, 3vw, 40px) 18px; }
-.audiences-inner { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,1.6vw,24px); align-items: stretch; }
+/* MOKRI homepage — centered, balanced audience cards. */
+.audiences {
+  padding: clamp(16px,2.2vw,32px) max(clamp(14px,3vw,40px),env(safe-area-inset-right,0px)) 18px max(clamp(14px,3vw,40px),env(safe-area-inset-left,0px));
+}
+.audiences-inner {
+  display: grid; grid-template-columns: minmax(0,1fr);
+  gap: clamp(14px,1.6vw,24px); align-items: stretch;
+}
 .audience-card {
-  display: grid; grid-template-columns: 42px minmax(0,1fr);
-  grid-template-rows: auto 1fr auto; gap: 14px;
-  padding: clamp(16px,1.7vw,26px); min-width: 0;
-  background: linear-gradient(145deg,rgba(77,155,253,.075),rgba(77,155,253,.025) 65%);
-  border: 1px solid rgba(77,155,253,.25); border-radius: 14px;
+  display: grid; grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto 1fr auto; row-gap: clamp(14px,1.2vw,18px);
+  min-width: 0; padding: clamp(16px,1.8vw,26px);
+  background: linear-gradient(155deg,rgba(77,155,253,.065),rgba(77,155,253,.018) 72%);
+  border: 1px solid rgba(77,155,253,.25); border-radius: var(--mokri-card-radius,14px);
+  text-align: center;
 }
-.audience-card .audience-icon { grid-column: 1; grid-row: 1; width: 42px; height: 42px; margin: 0; border-radius: 10px; }
-.audience-card .audience-title { grid-column: 2; grid-row: 1; align-self: center; margin: 0; font-size: clamp(16px,1.2vw,19px); line-height: 1.35; letter-spacing: 0; overflow-wrap: anywhere; }
-.audience-card .audience-list { grid-column: 1/-1; grid-row: 2; margin: 0; gap: 8px; padding: 0; }
-.audience-card .audience-list li { gap: 10px; }
-.audience-card .audience-list li span[data-lang] { font-size: clamp(13px,.9vw,14px); line-height: 1.55; min-width: 0; overflow-wrap: anywhere; }
+.audience-card .audience-heading {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; min-width: 0;
+}
+.audience-card .audience-icon {
+  width: 42px; height: 42px; margin: 0; border-radius: 10px; flex: 0 0 42px;
+}
+.audience-card .audience-title {
+  margin: 0; min-width: 0; font-family: var(--mokri-ui-font);
+  font-size: clamp(16px,1.15vw,19px); line-height: 1.4;
+  font-weight: 700; letter-spacing: 0; text-align: center; overflow-wrap: anywhere;
+}
+.audience-card .audience-list {
+  display: grid; align-content: start; gap: 8px; min-width: 0;
+  margin: 0; padding: 0; list-style: none;
+}
+.audience-card .audience-list li {
+  display: flex; justify-content: center; align-items: flex-start;
+  gap: 7px; min-width: 0; max-width: 100%; text-align: center;
+}
+.audience-card .audience-list li svg {
+  flex: 0 0 15px; margin-top: 3px;
+}
+.audience-card .audience-list li span[data-lang] {
+  min-width: 0; max-width: 100%; font-family: var(--mokri-ui-font);
+  font-size: clamp(13px,.88vw,14px); font-weight: 400; line-height: 1.55;
+  color: rgba(254,254,254,.84); white-space: normal;
+  word-break: normal; overflow-wrap: break-word; text-wrap: pretty;
+}
 .audience-card .audience-actions {
-  grid-column: 1/-1; grid-row: 3; display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 8px; padding-top: 14px; border-top: 1px solid var(--border); align-items: stretch;
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: auto auto; gap: 8px; align-items: stretch;
+  min-width: 0; padding-top: 14px; border-top: 1px solid var(--border);
 }
-.audience-card:nth-child(2) .audience-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.audience-card:first-child .audience-actions > .audience-link { grid-column: 1/-1; }
 .audience-card :is(.audience-pricing,.audience-link) {
   display: flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 44px; min-width: 0; padding: 8px; margin: 0;
-  border: 1px solid rgba(77,155,253,.30); border-radius: 8px;
-  background: rgba(77,155,253,.06); color: var(--blue);
+  min-height: 44px; min-width: 0; padding: 8px 10px; margin: 0;
+  border: 1px solid rgba(77,155,253,.28); border-radius: 8px;
+  background: rgba(77,155,253,.055); color: var(--blue);
   font-family: var(--mokri-ui-font); font-size: 13px; font-weight: 600;
   line-height: 1.4; letter-spacing: 0; text-decoration: none; text-align: center;
-  white-space: normal; overflow-wrap: anywhere;
+  white-space: normal; overflow-wrap: break-word;
   transition: background .2s ease,border-color .2s ease,color .2s ease;
 }
-.audience-card :is(.audience-pricing,.audience-link) svg { flex-shrink: 0; }
-.audience-card :is(.audience-pricing,.audience-link):hover { background: rgba(77,155,253,.13); border-color: var(--blue); color: var(--white); }
+.audience-card :is(.audience-pricing,.audience-link):hover {
+  background: rgba(77,155,253,.13); border-color: var(--blue); color: var(--white);
+}
 .audience-card .audience-link::after { display: none; }
 .audience-card:hover .audience-link { gap: 7px; }
-.audience-card .audience-cta { grid-column: 1/-1; width: 100%; min-width: 0; min-height: 44px; justify-content: center; padding: 10px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; letter-spacing: 0; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+.audience-card .audience-cta {
+  grid-column: 1/-1; width: 100%; min-width: 0; min-height: 44px;
+  justify-content: center; padding: 10px 12px; border-radius: 8px;
+  font-family: var(--mokri-ui-font); font-size: 13px; line-height: 1.4;
+  letter-spacing: 0; white-space: normal; text-align: center; overflow-wrap: break-word;
+}
 .audience-card .audience-actions > a > span { min-width: 0; }
 .audience-card .audience-actions > a > svg { flex-shrink: 0; }
-@media (max-width: 900px) { .audiences-inner { grid-template-columns: minmax(0,1fr); } }
-@media (max-width: 520px) {
-  .audience-card .audience-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .audience-card:first-child .audience-actions > .audience-link { grid-column: 1/-1; }
+/* Do not compress long Georgian/English/Russian labels to force two columns. */
+@media (min-width: 1160px) {
+  .audiences-inner { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .audience-card { grid-template-rows: auto 1fr auto; }
+  .audience-card .audience-actions { grid-template-columns: repeat(6,minmax(0,1fr)); grid-template-rows: minmax(44px,1fr) auto; }
+  .audience-card:first-child .audience-actions > :is(.audience-pricing,.audience-link) { grid-column: span 2; }
+  .audience-card:nth-child(2) .audience-actions > :is(.audience-pricing,.audience-link) { grid-column: span 3; }
+  @supports (grid-template-rows: subgrid) {
+    .audience-card { grid-row: span 3; grid-template-rows: subgrid; }
+  }
+}
+@media (min-width: 580px) and (max-width: 1159px) {
+  .audience-card .audience-actions { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .audience-card:first-child .audience-actions > :is(.audience-pricing,.audience-link) { grid-column: span 2; }
+  .audience-card:nth-child(2) .audience-actions > :is(.audience-pricing,.audience-link) { grid-column: span 3; }
+}
+@media (max-width: 420px) {
+  .audience-card { padding: 16px 14px; row-gap: 14px; }
+  .audience-card .audience-heading { flex-direction: column; gap: 8px; }
 }
 @media (max-width: 360px) {
-  .audience-card { padding: 14px; column-gap: 10px; row-gap: 10px; }
-  .audience-card .audience-actions, .audience-card:nth-child(2) .audience-actions { grid-template-columns: minmax(0,1fr); }
+  .audience-card .audience-actions { grid-template-columns: minmax(0,1fr); }
 }
 @media (hover: hover) and (pointer: fine) {
   .audience-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(77,155,253,.08); }
   .audience-card:hover .audience-icon { transform: none; }
+  .audience-card:hover .audience-icon svg { transform: none; }
+  .audience-card .audience-cta:hover { box-shadow: 0 4px 18px rgba(255,149,0,.20); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .audience-card,.audience-card * { transition: none !important; }
+  .audience-card,.audience-card * { transition: none !important; animation: none !important; }
   .audience-card:hover { transform: none; }
 }
 </style>
@@ -1416,6 +1469,7 @@
   <div class="audiences-inner">
 
     <article class="audience-card">
+      <div class="audience-heading">
       <div class="audience-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
           <circle cx="12" cy="8" r="4"/>
@@ -1427,6 +1481,7 @@
         <span data-lang="en">For Individuals</span>
         <span data-lang="ru">Для частных лиц</span>
       </h2>
+      </div>
       <ul class="audience-list">
         <li>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
@@ -1468,6 +1523,7 @@
     </article>
 
     <article class="audience-card">
+      <div class="audience-heading">
       <div class="audience-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
           <rect x="4" y="3" width="16" height="18" rx="1.5"/>
@@ -1480,6 +1536,7 @@
         <span data-lang="en">For Business</span>
         <span data-lang="ru">Для бизнеса</span>
       </h2>
+      </div>
       <ul class="audience-list">
         <li>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
