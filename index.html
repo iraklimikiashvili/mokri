@@ -1135,37 +1135,13 @@
 </style>
 <link rel="stylesheet" href="responsive.css?v=10">
 <style>
-/* Compact homepage audience cards; preserve brand and all actions. */
-.audience-heading{display:flex;align-items:center;gap:12px;margin-bottom:10px;min-width:0}
-.audience-heading>.audience-icon{width:36px;height:36px;margin:0}
-.audience-heading>.audience-icon svg{width:20px;height:20px}
-.audience-heading>.audience-title{margin:0;min-width:0}
-.audience-card{padding:16px 22px 14px}
-.audience-list{gap:5px;margin-bottom:12px}
-.audience-actions{gap:8px;align-items:stretch}
-.audience-actions>.audience-link{min-height:44px;justify-content:center;text-align:center;gap:6px;letter-spacing:0;overflow-wrap:anywhere}
-.audience-card:hover .audience-link{gap:6px}
-.audience-pricing{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:0;margin:0;padding:7px 9px;border:1px solid rgba(77,155,253,.45);border-radius:var(--mokri-button-radius,8px);background:rgba(77,155,253,.09);color:var(--blue);font-family:var(--mokri-ui-font);font-size:12px;font-weight:700;line-height:1.4;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+.audience-pricing{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:0 0 12px;padding:8px 12px;border:1px solid rgba(77,155,253,.45);border-radius:8px;background:rgba(77,155,253,.09);color:var(--blue);font-family:var(--mokri-ui-font);font-size:13px;font-weight:700;text-decoration:none;text-align:center}
 .audience-pricing:hover{background:rgba(77,155,253,.16);border-color:var(--blue);color:var(--white)}
-.audience-pricing svg{flex-shrink:0;width:14px;height:14px}
-.audience-actions>.audience-cta{min-height:44px;padding:7px 10px;line-height:1.4;letter-spacing:0;font-size:12px}
-.audience-actions-personal{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:1280px){
-  .audience-actions-personal{grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) minmax(0,.75fr) minmax(0,1.45fr)}
-  .audience-actions-personal>.audience-link{font-size:12px}
-}
-@media(max-width:1000px){
-  .audience-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:760px){
-  .audience-card{padding:14px 16px 12px}
-  .audience-heading{gap:10px;margin-bottom:8px}
-  .audience-list{margin-bottom:10px}
-}
-@media(max-width:360px){
-  .audience-actions-personal>.audience-cta{grid-column:2}
-  .audience-pricing svg,.audience-actions-personal>.audience-link svg{display:none}
-}
+.audience-pricing svg{flex-shrink:0}
+.audience-payment-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.audience-payment-actions>.audience-pricing{margin:0;min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){.audience-payment-actions{grid-template-columns:minmax(0,1fr);gap:8px}}
+
 </style>
 <noscript><style>#splash { display: none !important; } body.splash-open { overflow-y: auto !important; }</style></noscript>
 </head>
@@ -1393,8 +1369,7 @@
   <div class="audiences-inner">
 
     <article class="audience-card">
-      <div class="audience-heading">
-        <div class="audience-icon" aria-hidden="true">
+      <div class="audience-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
           <circle cx="12" cy="8" r="4"/>
           <path d="M5 21c0-3.866 3.134-7 7-7s7 3.134 7 7"/>
@@ -1405,7 +1380,6 @@
         <span data-lang="en">For Individuals</span>
         <span data-lang="ru">Для частных лиц</span>
       </h2>
-      </div>
       <ul class="audience-list">
         <li>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
@@ -1426,15 +1400,17 @@
           <span data-lang="ru">Установка принтеров, сканеров и других устройств</span>
         </li>
       </ul>
-      <div class="audience-actions audience-actions-personal">
+      <div class="audience-payment-actions">
+        <a href="pricing.html" class="audience-pricing"><span data-lang="ka" class="active">მომსახურების ფასები</span><span data-lang="en">Service prices</span><span data-lang="ru">Цены на услуги</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+        <a href="payment.html" class="audience-pricing audience-payment"><span data-lang="ka" class="active">გადახდა</span><span data-lang="en">Payment</span><span data-lang="ru">Оплата</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></a>
+      </div>
+      <div class="audience-actions">
         <a href="individuals.html" class="audience-link">
           <span data-lang="ka" class="active">გაიგე მეტი</span>
           <span data-lang="en">Learn more</span>
           <span data-lang="ru">Узнать больше</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
         </a>
-        <a href="pricing.html" class="audience-pricing"><span data-lang="ka" class="active">მომსახურების ფასები</span><span data-lang="en">Service prices</span><span data-lang="ru">Цены на услуги</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
-        <a href="payment.html" class="audience-pricing audience-payment"><span data-lang="ka" class="active">გადახდა</span><span data-lang="en">Payment</span><span data-lang="ru">Оплата</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></a>
         <a href="https://wa.me/995555555555" target="_blank" rel="noopener noreferrer" class="audience-cta" aria-label="Write us on WhatsApp">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>
           <span data-lang="ka" class="active">მოგვწერეთ WhatsApp ში</span>
@@ -1445,8 +1421,7 @@
     </article>
 
     <article class="audience-card">
-      <div class="audience-heading">
-        <div class="audience-icon" aria-hidden="true">
+      <div class="audience-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
           <rect x="4" y="3" width="16" height="18" rx="1.5"/>
           <path d="M9 8h.01M15 8h.01M9 12h.01M15 12h.01M9 16h.01M15 16h.01"/>
@@ -1458,7 +1433,6 @@
         <span data-lang="en">For Business</span>
         <span data-lang="ru">Для бизнеса</span>
       </h2>
-      </div>
       <ul class="audience-list">
         <li>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
