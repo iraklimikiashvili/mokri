@@ -171,6 +171,7 @@
     <fieldset disabled id="checkout-payment-fields">
       <legend><b class="checkout-step">03</b> <span data-lang="ka" class="active">გადახდის მეთოდი</span><span data-lang="en">Payment method</span><span data-lang="ru">Способ оплаты</span></legend>
       <div class="checkout-methods"><label class="checkout-method"><input type="radio" name="method" value="bog" required disabled><span class="checkout-method-mark" aria-hidden="true">BOG</span><span class="checkout-method-name"><span data-lang="ka" class="active">საქართველოს ბანკი</span><span data-lang="en">Bank of Georgia</span><span data-lang="ru">Банк Грузии</span></span></label><label class="checkout-method"><input type="radio" name="method" value="tbc" required disabled><span class="checkout-method-mark" aria-hidden="true">TBC</span><span class="checkout-method-name"><span data-lang="ka" class="active">თიბისი ბანკი</span><span data-lang="en">TBC Bank</span><span data-lang="ru">TBC Bank</span></span></label><label class="checkout-method"><input type="radio" name="method" value="apple_pay" required disabled><span class="checkout-method-mark" aria-hidden="true">Apple Pay</span><span class="checkout-method-name"><span data-lang="ka" class="active">Apple Pay</span><span data-lang="en">Apple Pay</span><span data-lang="ru">Apple Pay</span></span></label><label class="checkout-method"><input type="radio" name="method" value="google_pay" required disabled><span class="checkout-method-mark" aria-hidden="true">Google Pay</span><span class="checkout-method-name"><span data-lang="ka" class="active">Google Pay</span><span data-lang="en">Google Pay</span><span data-lang="ru">Google Pay</span></span></label></div>
+      <p id="checkout-bank-unavailable" class="checkout-help" role="status"><span data-lang="ka" class="active">საბანკო გადახდები ჯერ არ არის გააქტიურებული.</span><span data-lang="en">Bank payments are not active yet.</span><span data-lang="ru">Банковские платежи пока не активированы.</span></p>
       <p id="checkout-total" class="checkout-total" hidden></p>
       <button class="price-cta checkout-button" type="submit"><span data-lang="ka" class="active">გადახდაზე გადასვლა</span><span data-lang="en">Continue to payment</span><span data-lang="ru">Перейти к оплате</span> <span aria-hidden="true">→</span></button>
     </fieldset>
@@ -209,6 +210,6 @@
     </a>
   </div>
 </footer>
-<script src="assets/js/payment.js?v=2"></script>
+<script src="assets/js/payment.js?v=3"></script>
 </body>
 </html>
