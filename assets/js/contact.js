@@ -92,7 +92,7 @@ var currentLang = 'ka';
     window.addEventListener('resize', function() {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function() {
-        if (window.innerWidth > 900 && isOpen()) closeNav();
+        if (window.innerWidth > 1199 && isOpen()) closeNav();
       }, 100);
     });
   })();
