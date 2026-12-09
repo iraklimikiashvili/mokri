@@ -1199,6 +1199,16 @@
 .audience-card :is(.audience-pricing,.audience-link):hover {
   background: rgba(77,155,253,.13); border-color: var(--blue); color: var(--white);
 }
+.audience-card .audience-price-note {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 0; min-height: 44px; padding: 8px 10px;
+  border: 1px solid rgba(77,155,253,.16); border-radius: 8px;
+  background: rgba(77,155,253,.035); color: rgba(254,254,254,.86);
+  font-family: var(--mokri-ui-font); font-size: 13px; font-weight: 500;
+  line-height: 1.4; text-align: center; overflow-wrap: break-word;
+}
+.audience-card .audience-price-note > svg { color: var(--blue); flex-shrink: 0; }
+.audience-card .audience-price-note > span { min-width: 0; }
 .audience-card .audience-link::after { display: none; }
 .audience-card:hover .audience-link { gap: 7px; }
 .audience-card .audience-cta {
@@ -1215,7 +1225,7 @@
   .audience-card { grid-template-rows: auto 1fr auto; }
   .audience-card .audience-actions { grid-template-columns: repeat(6,minmax(0,1fr)); grid-template-rows: minmax(44px,1fr) auto; }
   .audience-card:first-child .audience-actions > :is(.audience-pricing,.audience-link) { grid-column: span 2; }
-  .audience-card:nth-child(2) .audience-actions > :is(.audience-pricing,.audience-link) { grid-column: span 3; }
+  .audience-card:nth-child(2) .audience-actions > :is(.audience-price-note,.audience-link) { grid-column: span 3; }
   @supports (grid-template-rows: subgrid) {
     .audience-card { grid-row: span 3; grid-template-rows: subgrid; }
   }
@@ -1223,7 +1233,7 @@
 @media (min-width: 580px) and (max-width: 1159px) {
   .audience-card .audience-actions { grid-template-columns: repeat(6,minmax(0,1fr)); }
   .audience-card:first-child .audience-actions > :is(.audience-pricing,.audience-link) { grid-column: span 2; }
-  .audience-card:nth-child(2) .audience-actions > :is(.audience-pricing,.audience-link) { grid-column: span 3; }
+  .audience-card:nth-child(2) .audience-actions > :is(.audience-price-note,.audience-link) { grid-column: span 3; }
 }
 @media (max-width: 420px) {
   .audience-card { padding: 16px 14px; row-gap: 14px; }
@@ -1558,7 +1568,12 @@
         </li>
       </ul>
       <div class="audience-actions">
-<a href="contact.html" class="audience-pricing"><span data-lang="ka" class="active">კონტაქტი</span><span data-lang="en">Contact</span><span data-lang="ru">Контакты</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+<div class="audience-price-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V4h8.3L20 12a1.1 1.1 0 0 1 0 1.5Z"/><circle cx="7.5" cy="8.5" r="1"/></svg>
+          <span data-lang="ka" class="active">მომსახურების ფასი — შეთანხმებით</span>
+          <span data-lang="en">Service pricing — by agreement</span>
+          <span data-lang="ru">Стоимость услуг — по договорённости</span>
+        </div>
         <a href="business.html" class="audience-link">
           <span data-lang="ka" class="active">გაიგე მეტი</span>
           <span data-lang="en">Learn more</span>
