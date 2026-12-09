@@ -53,7 +53,7 @@ export function makeCore(deps) {
       // Only the phone and order binding are retained; no name/email at this stage.
       const v={phone,orderKey:o.key,stage:'pending',attempts:0,expires:now()+5*60000};
       await store.put(key,v);
-      try {if(!await sms.send(phone))throw Error('send failed');} catch {await store.delete(key);return err(503,'sms_unavailable');}
+      try {const challenge=await sms.send(phone);if(!challenge)throw Error('send failed');v.challenge=challenge;await store.put(key,v);} catch {await store.delete(key);return err(503,'sms_unavailable');}
       return result(200,{status:'code_sent'},newToken);
     }
     const s=await session(token);
@@ -64,7 +64,7 @@ export function makeCore(deps) {
     if(s.v.attempts>=5)return err(429,'rate_limited');
     if(!await rate('verify:phone:'+s.v.phone,10,3600000))return err(429,'rate_limited');
     s.v.attempts++;await store.put(s.key,s.v);
-    let approved=false;try{approved=await sms.check(s.v.phone,body.code);}catch{return err(503,'sms_unavailable');}
+    let approved=false;try{approved=await sms.check(s.v.phone,body.code,s.v.challenge);}catch{return err(503,'sms_unavailable');}
     if(!approved)return result(200,{status:'incorrect'});
     const o=await store.get(s.v.orderKey);
     if(!o||o.expires<=now()||o.phone!==s.v.phone)return err(410,'expired');
