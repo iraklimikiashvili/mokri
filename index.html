@@ -1135,13 +1135,60 @@
 </style>
 <link rel="stylesheet" href="responsive.css?v=10">
 <style>
-.audience-pricing{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:0 0 12px;padding:8px 12px;border:1px solid rgba(77,155,253,.45);border-radius:8px;background:rgba(77,155,253,.09);color:var(--blue);font-family:var(--mokri-ui-font);font-size:13px;font-weight:700;text-decoration:none;text-align:center}
-.audience-pricing:hover{background:rgba(77,155,253,.16);border-color:var(--blue);color:var(--white)}
-.audience-pricing svg{flex-shrink:0}
-.audience-payment-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
-.audience-payment-actions>.audience-pricing{margin:0;min-width:0;overflow-wrap:anywhere}
-@media(max-width:360px){.audience-payment-actions{grid-template-columns:minmax(0,1fr);gap:8px}}
-
+/* MOKRI homepage: matched audience cards, responsive action hierarchy. */
+.audiences { padding: clamp(16px, 2.4vw, 36px) clamp(14px, 3vw, 40px) 18px; }
+.audiences-inner { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,1.6vw,24px); align-items: stretch; }
+.audience-card {
+  display: grid; grid-template-columns: 42px minmax(0,1fr);
+  grid-template-rows: auto 1fr auto; gap: 14px;
+  padding: clamp(16px,1.7vw,26px); min-width: 0;
+  background: linear-gradient(145deg,rgba(77,155,253,.075),rgba(77,155,253,.025) 65%);
+  border: 1px solid rgba(77,155,253,.25); border-radius: 14px;
+}
+.audience-card .audience-icon { grid-column: 1; grid-row: 1; width: 42px; height: 42px; margin: 0; border-radius: 10px; }
+.audience-card .audience-title { grid-column: 2; grid-row: 1; align-self: center; margin: 0; font-size: clamp(16px,1.2vw,19px); line-height: 1.35; letter-spacing: 0; overflow-wrap: anywhere; }
+.audience-card .audience-list { grid-column: 1/-1; grid-row: 2; margin: 0; gap: 8px; padding: 0; }
+.audience-card .audience-list li { gap: 10px; }
+.audience-card .audience-list li span[data-lang] { font-size: clamp(13px,.9vw,14px); line-height: 1.55; min-width: 0; overflow-wrap: anywhere; }
+.audience-card .audience-actions {
+  grid-column: 1/-1; grid-row: 3; display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px; padding-top: 14px; border-top: 1px solid var(--border); align-items: stretch;
+}
+.audience-card:nth-child(2) .audience-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.audience-card :is(.audience-pricing,.audience-link) {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; min-width: 0; padding: 8px; margin: 0;
+  border: 1px solid rgba(77,155,253,.30); border-radius: 8px;
+  background: rgba(77,155,253,.06); color: var(--blue);
+  font-family: var(--mokri-ui-font); font-size: 13px; font-weight: 600;
+  line-height: 1.4; letter-spacing: 0; text-decoration: none; text-align: center;
+  white-space: normal; overflow-wrap: anywhere;
+  transition: background .2s ease,border-color .2s ease,color .2s ease;
+}
+.audience-card :is(.audience-pricing,.audience-link) svg { flex-shrink: 0; }
+.audience-card :is(.audience-pricing,.audience-link):hover { background: rgba(77,155,253,.13); border-color: var(--blue); color: var(--white); }
+.audience-card .audience-link::after { display: none; }
+.audience-card:hover .audience-link { gap: 7px; }
+.audience-card .audience-cta { grid-column: 1/-1; width: 100%; min-width: 0; min-height: 44px; justify-content: center; padding: 10px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; letter-spacing: 0; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+.audience-card .audience-actions > a > span { min-width: 0; }
+.audience-card .audience-actions > a > svg { flex-shrink: 0; }
+@media (max-width: 900px) { .audiences-inner { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 520px) {
+  .audience-card .audience-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .audience-card:first-child .audience-actions > .audience-link { grid-column: 1/-1; }
+}
+@media (max-width: 360px) {
+  .audience-card { padding: 14px; column-gap: 10px; row-gap: 10px; }
+  .audience-card .audience-actions, .audience-card:nth-child(2) .audience-actions { grid-template-columns: minmax(0,1fr); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .audience-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(77,155,253,.08); }
+  .audience-card:hover .audience-icon { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .audience-card,.audience-card * { transition: none !important; }
+  .audience-card:hover { transform: none; }
+}
 </style>
 <noscript><style>#splash { display: none !important; } body.splash-open { overflow-y: auto !important; }</style></noscript>
 </head>
@@ -1400,11 +1447,11 @@
           <span data-lang="ru">Установка принтеров, сканеров и других устройств</span>
         </li>
       </ul>
-      <div class="audience-payment-actions">
+      
+      <div class="audience-actions">
         <a href="pricing.html" class="audience-pricing"><span data-lang="ka" class="active">მომსახურების ფასები</span><span data-lang="en">Service prices</span><span data-lang="ru">Цены на услуги</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
         <a href="payment.html" class="audience-pricing audience-payment"><span data-lang="ka" class="active">გადახდა</span><span data-lang="en">Payment</span><span data-lang="ru">Оплата</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></a>
-      </div>
-      <div class="audience-actions">
+      
         <a href="individuals.html" class="audience-link">
           <span data-lang="ka" class="active">გაიგე მეტი</span>
           <span data-lang="en">Learn more</span>
@@ -1454,6 +1501,7 @@
         </li>
       </ul>
       <div class="audience-actions">
+<a href="contact.html" class="audience-pricing"><span data-lang="ka" class="active">კონტაქტი</span><span data-lang="en">Contact</span><span data-lang="ru">Контакты</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
         <a href="business.html" class="audience-link">
           <span data-lang="ka" class="active">გაიგე მეტი</span>
           <span data-lang="en">Learn more</span>
