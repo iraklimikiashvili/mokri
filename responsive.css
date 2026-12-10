@@ -967,55 +967,87 @@ footer { height: auto; min-height: 68px; }
 }
 @media (prefers-reduced-motion:reduce) { .header-nav { transition:none !important; } }
 
-/* Split header: primary navigation is centered on the viewport; external
-   destinations form a compact utility group beside the language switcher. */
-.header-nav-primary, .header-nav-external { display:flex; align-items:center; gap:4px; }
+/* Collision-safe navigation. Both side tracks have intrinsic minimum widths,
+   so they are symmetrical when space permits and never cover the main menu.
+   The mobile-only copy of the external links is inside the collapsible nav. */
+.header-nav-primary, .header-nav-external, .header-utilities {
+  display:flex; align-items:center; gap:4px; min-width:0;
+}
+.header-nav-external-desktop { display:none; }
+.header-utilities { justify-self:end; justify-content:flex-end; }
 @media (min-width:1200px) {
   .lang-bar {
-    grid-template-columns:minmax(0,1fr) auto auto;
-    column-gap:12px;
+    grid-template-columns:minmax(max-content,1fr) minmax(0,max-content) minmax(max-content,1fr);
+    column-gap:clamp(10px,1.2vw,24px);
   }
-  .lang-bar-logo { justify-self:start; }
-  .header-nav { position:static; justify-self:end; justify-content:flex-end; }
+  .lang-bar-logo { grid-column:1; justify-self:start; }
+  .header-nav {
+    grid-column:2; position:static; justify-self:stretch; min-width:0; width:100%;
+    justify-content:center; align-items:center;
+  }
   .header-nav-primary {
-    position:absolute;
-    left:50%;
-    top:50%;
-    transform:translate(-50%,-50%);
-    justify-content:center;
-    white-space:nowrap;
+    position:static; transform:none; width:100%; min-width:0;
+    justify-content:center; gap:4px;
   }
-  .header-nav-external { justify-content:flex-end; gap:6px; }
-  .header-nav-external > .shop-link {
-    margin:0;
-    min-height:34px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
+  .header-nav-primary > .header-nav-link {
+    flex:0 1 auto; min-width:0; white-space:normal; overflow-wrap:anywhere;
+    text-align:center; line-height:1.35; padding-block:8px;
   }
-  .lang-switcher { justify-self:end; }
+  .header-nav-external-mobile { display:none; }
+  .header-nav-external-desktop { display:flex; flex-shrink:0; gap:6px; }
+  .header-utilities { grid-column:3; gap:12px; min-width:max-content; }
+  .header-nav-external-desktop > .shop-link {
+    margin:0; min-height:34px; display:inline-flex; align-items:center;
+    justify-content:center; flex-shrink:0; white-space:nowrap;
+  }
+  .header-utilities .lang-switcher { flex-shrink:0; }
 }
-@media (min-width:1200px) and (max-width:1450px) {
+@media (min-width:1200px) and (max-width:1550px) {
+  .lang-bar { padding-inline:22px; column-gap:12px; }
   .header-nav-primary { gap:2px; }
   .header-nav-primary > .header-nav-link { padding-inline:7px; font-size:11px; }
-  .header-nav-external { gap:5px; }
-  .header-nav-external > .shop-link { padding-inline:8px; font-size:10.5px; }
+  .header-nav-external-desktop > .shop-link { padding-inline:8px; font-size:10.5px; letter-spacing:.04em; }
+  .header-utilities { gap:8px; }
+  .header-nav-external-desktop { gap:5px; }
   .lang-switcher { gap:2px; }
   .lang-btn { padding-inline:9px; }
 }
 @media (min-width:1200px) and (max-width:1299px) {
   .lang-bar { column-gap:8px; padding-inline:16px; }
-  .header-nav-primary > .header-nav-link { padding-inline:5px; font-size:10.5px; letter-spacing:0; }
-  .header-nav-external > .shop-link { padding-inline:6px; font-size:10px; letter-spacing:0; }
+  .header-nav-primary > .header-nav-link { padding-inline:5px; font-size:11px; letter-spacing:0; }
+  .header-nav-external-desktop > .shop-link { padding-inline:6px; font-size:10px; letter-spacing:0; }
   .lang-btn { padding-inline:7px; }
 }
-@media (max-width:1199px) {
-  .header-nav-primary, .header-nav-external {
-    display:flex;
-    flex-direction:column;
-    align-items:stretch;
-    gap:4px;
+@media (max-width:1199.98px) {
+  .lang-bar { grid-template-columns:minmax(0,1fr) auto auto; }
+  .header-utilities { grid-column:2; grid-row:1; }
+  .nav-toggle { grid-column:3; grid-row:1; }
+  .header-nav-primary, .header-nav-external-mobile {
+    display:flex; flex-direction:column; align-items:stretch; gap:4px;
   }
-  .header-nav-external { margin-top:4px; padding-top:8px; border-top:1px solid var(--border); }
-  .header-nav-external > .shop-link { margin:0; }
+  .header-nav-external-mobile { margin-top:4px; padding-top:8px; border-top:1px solid var(--border); }
+  .header-nav-external-mobile > .shop-link { margin:0; }
+  .header-nav { overflow-x:hidden; }
+  .header-nav-link { overflow-wrap:anywhere; }
+}
+/* Narrow screens and zoom: allow content to reflow, never conceal text. */
+:is(.audience-card,.price-pack,.checkout-card,.checkout-content,.guide-card,.guide-panel,
+    .contact-card,.svc-card,.val-card,.t-card,.step,.hours-block,.footer-social) { min-width:0; }
+:is(.price-table th,.price-table td,.price-pack,.checkout-content,.guide-main,
+    .contact-value,.contact-sub,.hours-block-value,.audience-price-note) { overflow-wrap:anywhere; }
+:is(.checkout-content fieldset,.checkout-content input,.checkout-content select,.price-tools input) { min-width:0; max-width:100%; }
+:is(.audience-actions,.checkout-grid,.checkout-methods,.guide-downloads,.form-row) > * { min-width:0; }
+.guide-main { padding-left:max(14px, env(safe-area-inset-left,0px)); padding-right:max(14px, env(safe-area-inset-right,0px)); }
+@media (min-width:521px) { .guide-main { padding-inline:max(24px, env(safe-area-inset-left,0px), env(safe-area-inset-right,0px)); } }
+@media (max-width:400px) {
+  .price-table th,.price-table td { white-space:normal; }
+  .footer-social { display:flex; flex-wrap:wrap; justify-content:center; max-width:100%; gap:8px; }
+}
+@media (max-width:320px) {
+  .lang-bar { column-gap:4px; padding-inline:max(6px,env(safe-area-inset-left,0px)) max(6px,env(safe-area-inset-right,0px)); }
+  .lang-bar-logo { font-size:15px; letter-spacing:1px; }
+  .lang-btn { padding-inline:4px; letter-spacing:0; }
+  .header-utilities .lang-switcher { gap:1px; }
+  .quick-contact-dock { gap:6px; padding-inline:6px; }
+  .quick-contact-dock > .float-btn { flex:0 1 44px; min-width:0; }
 }
