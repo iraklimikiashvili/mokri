@@ -1127,3 +1127,9 @@ html { scroll-padding-top: calc(var(--mokri-header-offset) + 12px); }
   .hours-inner { grid-template-columns:minmax(0,1fr); }
   .hours-block:nth-of-type(n) { border-right:0; }
 }
+
+/* Avoid inaccessible negative flex overflow in short landscape viewports. */
+@media(max-width:1199.98px) {
+  .header-nav { justify-content:flex-start; }
+  .header-nav-primary,.header-nav-external-mobile { flex:0 0 auto; }
+}
