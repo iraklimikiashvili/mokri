@@ -966,3 +966,56 @@ footer { height: auto; min-height: 68px; }
   body.nav-open { overflow-y:hidden; }
 }
 @media (prefers-reduced-motion:reduce) { .header-nav { transition:none !important; } }
+
+/* Split header: primary navigation is centered on the viewport; external
+   destinations form a compact utility group beside the language switcher. */
+.header-nav-primary, .header-nav-external { display:flex; align-items:center; gap:4px; }
+@media (min-width:1200px) {
+  .lang-bar {
+    grid-template-columns:minmax(0,1fr) auto auto;
+    column-gap:12px;
+  }
+  .lang-bar-logo { justify-self:start; }
+  .header-nav { position:static; justify-self:end; justify-content:flex-end; }
+  .header-nav-primary {
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    justify-content:center;
+    white-space:nowrap;
+  }
+  .header-nav-external { justify-content:flex-end; gap:6px; }
+  .header-nav-external > .shop-link {
+    margin:0;
+    min-height:34px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .lang-switcher { justify-self:end; }
+}
+@media (min-width:1200px) and (max-width:1450px) {
+  .header-nav-primary { gap:2px; }
+  .header-nav-primary > .header-nav-link { padding-inline:7px; font-size:11px; }
+  .header-nav-external { gap:5px; }
+  .header-nav-external > .shop-link { padding-inline:8px; font-size:10.5px; }
+  .lang-switcher { gap:2px; }
+  .lang-btn { padding-inline:9px; }
+}
+@media (min-width:1200px) and (max-width:1299px) {
+  .lang-bar { column-gap:8px; padding-inline:16px; }
+  .header-nav-primary > .header-nav-link { padding-inline:5px; font-size:10.5px; letter-spacing:0; }
+  .header-nav-external > .shop-link { padding-inline:6px; font-size:10px; letter-spacing:0; }
+  .lang-btn { padding-inline:7px; }
+}
+@media (max-width:1199px) {
+  .header-nav-primary, .header-nav-external {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+  }
+  .header-nav-external { margin-top:4px; padding-top:8px; border-top:1px solid var(--border); }
+  .header-nav-external > .shop-link { margin:0; }
+}

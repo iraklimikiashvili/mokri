@@ -484,7 +484,7 @@
     .msng-float svg, .email-float svg, .call-float svg { width: 20px; height: 20px; }
   }
 </style>
-<link rel="stylesheet" href="responsive.css?v=11">
+<link rel="stylesheet" href="responsive.css?v=12">
 </head>
 <body>
 
@@ -492,32 +492,36 @@
 <header class="lang-bar" id="langBar">
   <a href="index.html" class="lang-bar-logo" aria-label="MOKRI - მთავარი">MOK<span>RI</span></a>
   <nav class="header-nav" id="mainNav" aria-label="მთავარი ნავიგაცია">
-    <a href="individuals.html" class="header-nav-link" data-nav="individuals">
+    <div class="header-nav-primary">
+      <a href="individuals.html" class="header-nav-link" data-nav="individuals">
       <span data-lang="ka" class="active">ფიზიკური პირები</span>
       <span data-lang="en">Individuals</span>
       <span data-lang="ru">Частные Лица</span>
     </a>
-    <a href="business.html" class="header-nav-link" data-nav="business">
+      <a href="business.html" class="header-nav-link" data-nav="business">
       <span data-lang="ka" class="active">იურიდიული პირები</span>
       <span data-lang="en">Business</span>
       <span data-lang="ru">Бизнес</span>
     </a>
-    <a href="remote-access.html" class="header-nav-link" data-nav="remote-access"><span data-lang="ka" class="active">დისტანციური წვდომა</span><span data-lang="en">Remote access</span><span data-lang="ru">Удалённый доступ</span></a>
-    <a href="about.html" class="header-nav-link" data-nav="about">
+      <a href="remote-access.html" class="header-nav-link" data-nav="remote-access"><span data-lang="ka" class="active">დისტანციური წვდომა</span><span data-lang="en">Remote access</span><span data-lang="ru">Удалённый доступ</span></a>
+      <a href="about.html" class="header-nav-link" data-nav="about">
       <span data-lang="ka" class="active">ჩვენს შესახებ</span>
       <span data-lang="en">About Us</span>
       <span data-lang="ru">О Нас</span>
     </a>
-    <a href="contact.html" class="header-nav-link" data-nav="contact">
+      <a href="contact.html" class="header-nav-link" data-nav="contact">
       <span data-lang="ka" class="active">კონტაქტი</span>
       <span data-lang="en">Contact</span>
       <span data-lang="ru">Контакты</span>
     </a>
-    <a href="https://blog.mokri.ge/" class="header-nav-link shop-link" data-nav="blog" target="_blank" rel="noopener noreferrer"><span data-lang="ka" class="active">ბლოგი</span><span data-lang="en">Blog</span><span data-lang="ru">Блог</span></a>
-    <a href="https://shop.mokri.ge" target="_blank" rel="noopener noreferrer" class="header-nav-link shop-link" aria-label="Mokri Online Shop">
+    </div>
+    <div class="header-nav-external">
+      <a href="https://blog.mokri.ge/" class="header-nav-link shop-link" data-nav="blog" target="_blank" rel="noopener noreferrer"><span data-lang="ka" class="active">ბლოგი</span><span data-lang="en">Blog</span><span data-lang="ru">Блог</span></a>
+      <a href="https://shop.mokri.ge" target="_blank" rel="noopener noreferrer" class="header-nav-link shop-link" aria-label="Mokri Online Shop">
       <span>shop.mokri.ge</span>
       <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="margin-left:4px;opacity:0.7"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6m0 0v6m0-6L10 14"/></svg>
     </a>
+    </div>
   </nav>
   <div class="lang-switcher" role="group" aria-label="ენის არჩევა">
     <button class="lang-btn active" type="button" data-lang-set="ka" aria-label="ქართული" aria-pressed="true">ქარ</button>
