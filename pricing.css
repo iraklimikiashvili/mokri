@@ -47,3 +47,13 @@
 .pricing-page .footer-social svg {width:17px;height:17px;fill:currentColor}
 .pricing-page .footer-social a:hover {background:var(--blue);color:var(--bg)}
 @media(max-width:560px){.price-main{padding-top:16px}.price-hero{padding:28px 0}.price-section h2{padding:15px 12px}.price-table{font-size:12px}.price-table th,.price-table td{padding:10px 8px}.price-table thead th{font-size:11px}.price-table.dual th:not(:first-child),.price-table.dual td{width:22%}.price-table.single th:not(:first-child),.price-table.single td{width:31%;white-space:normal}.pack-grid{grid-template-columns:minmax(0,1fr);padding:12px}.price-terms{padding:12px}.price-categories{justify-content:flex-start}.price-categories a{font-size:11px}}
+
+/* Keep price rows readable without spilling out at 280 CSS px. */
+@media(max-width:360px){
+ .price-main{width:100%;min-width:0;padding-inline:10px}
+ .price-catalog{grid-template-columns:minmax(0,1fr)}
+ .price-table{max-width:100%}
+ .price-table th,.price-table td,.price-table th span,.price-table td span{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+ .price-table th,.price-table td{padding:8px 4px}
+ .price-section h2,.price-pack h3,.price-terms,.price-note,.price-categories a,.price-cta,.price-hero h1{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+}
