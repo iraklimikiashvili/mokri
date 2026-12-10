@@ -1,0 +1,968 @@
+/* ——— GLOBAL DEVICE OPTIMIZATION ——— */
+:is(img, svg, video, canvas, iframe) {
+  max-width: 100%;
+  height: auto;
+}
+
+:is(.hero-title, .section-title, .hero-desc, .mission-text, .val-desc, .why-desc, .contact-value, .faq-question, .faq-answer, .step-desc) {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 1200px) {
+  :is(.hero, .services, .why, .mission, .values, .team-section, .contacts, .form-section, .cta-section, .steps, .process, .faq, .hours-banner) {
+    padding-left: clamp(20px, 4vw, 48px);
+    padding-right: clamp(20px, 4vw, 48px);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-cta :is(.btn-primary, .btn-outline) {
+    width: min(100%, 320px);
+    justify-content: center;
+  }
+
+  .section-title,
+  .hero-title {
+    letter-spacing: 1.2px;
+  }
+
+  .hero-desc {
+    font-size: clamp(14px, 4vw, 16px);
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 360px) {
+  .lang-bar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .lang-bar-logo {
+    font-size: 18px;
+    letter-spacing: 3px;
+  }
+
+  .lang-btn {
+    padding: 4px 7px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .header-nav {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+@media (min-width: 1600px) {
+  :is(.hero, .services, .why, .mission, .values, .team-section, .contacts, .form-section, .cta-section, .steps, .process, .faq, .hours-banner) {
+    padding-left: clamp(96px, 9vw, 220px);
+    padding-right: clamp(96px, 9vw, 220px);
+  }
+
+  .hero-desc {
+    max-width: 760px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .lang-bar {
+    height: 76px;
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+
+  body {
+    padding-top: 76px;
+    font-size: 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 3.3vw, 72px);
+  }
+
+  .section-title {
+    font-size: clamp(28px, 2.6vw, 58px);
+  }
+}
+
+/* ——— STAGE 1: ALIGNMENT AND SPACING ——— */
+/* Equal outer tracks center the desktop navigation independently of the logo. */
+@media (min-width: 1101px) {
+  .lang-bar {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .lang-bar-logo { justify-self: start; }
+  .header-nav { justify-self: center; }
+  .lang-switcher { justify-self: end; }
+}
+
+/* Keep the original mobile menu and make the narrow desktop layout compact. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .lang-bar { gap: 12px; padding-inline: 20px; }
+  .header-nav { gap: 2px; }
+  .header-nav-link { padding-inline: 8px; }
+  .header-nav-link.shop-link { margin-left: 4px; }
+}
+
+/* Align the inner-page hero sections without changing their individual heights. */
+.hero:has(> .section-title-wrap) {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.hero-cta { justify-content: center; }
+
+@media (max-width: 600px) {
+  .hero:has(> .section-title-wrap) {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+/* Consistent card insets, retaining the original colors and typography. */
+:is(.svc-card, .step, .val-card, .t-card, .contact-card) {
+  padding: 32px 28px;
+  min-width: 0;
+}
+
+:is(.services-grid, .steps-grid, .why-grid, .values-grid, .team-grid, .contacts-grid) {
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 520px) {
+  :is(.svc-card, .step, .val-card, .t-card, .contact-card) {
+    padding: 24px 20px;
+  }
+}
+
+/* Center the final contact card in its row, keeping the original card width. */
+@media (min-width: 901px) {
+  .contacts-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .contacts-grid > .contact-card { grid-column: span 2; }
+  .contacts-grid > .contact-card:last-child:nth-child(4n + 1) { grid-column: 4 / span 2; }
+}
+
+@media (min-width: 521px) and (max-width: 900px) {
+  .contacts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .contacts-grid > .contact-card { grid-column: span 2; }
+  .contacts-grid > .contact-card:last-child:nth-child(2n + 1) { grid-column: 2 / span 2; }
+}
+
+@media (min-width: 521px) and (max-width: 800px) {
+  .values-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .values-grid > .val-card { grid-column: span 2; }
+  .values-grid > .val-card:last-child:nth-child(2n + 1) { grid-column: 2 / span 2; }
+}
+
+/* Keep all footer icons on the same centered baseline. */
+footer {
+  min-height: 68px;
+  padding: 12px 20px;
+}
+
+.footer-social {
+  margin: 0;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 360px) {
+  footer { padding-inline: 12px; }
+  .footer-social { gap: 10px; }
+}
+
+/* ——— STAGE 2: TYPOGRAPHY ——— */
+/* Preserve the brand typeface; use script-appropriate fonts for translated text. */
+:root {
+  --mokri-display-font: 'Orbitron', 'Noto Sans', sans-serif;
+  --mokri-ui-font: 'Noto Sans Georgian', 'Noto Sans', sans-serif;
+  --mokri-copy-font: 'EB Garamond', Georgia, serif;
+  --mokri-display-weight: 900;
+  --mokri-heading-tracking: 0.055em;
+  --mokri-label-tracking: 0.09em;
+}
+
+:root[lang="ka"] {
+  --mokri-display-font: 'Noto Sans Georgian', sans-serif;
+  --mokri-copy-font: 'Noto Sans Georgian', sans-serif;
+  --mokri-display-weight: 700;
+  --mokri-heading-tracking: 0.015em;
+  --mokri-label-tracking: 0.025em;
+}
+
+:root[lang="ru"] {
+  --mokri-display-font: 'Noto Sans', sans-serif;
+  --mokri-ui-font: 'Noto Sans', 'Noto Sans Georgian', sans-serif;
+  --mokri-display-weight: 700;
+  --mokri-heading-tracking: 0.02em;
+  --mokri-label-tracking: 0.035em;
+}
+
+/* Navigation: retain the original header dimensions and responsive layout. */
+.header-nav-link {
+  font-family: var(--mokri-ui-font);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.header-nav-link.shop-link {
+  font-family: 'Orbitron', 'Noto Sans', sans-serif;
+  font-weight: 700;
+}
+
+.lang-btn {
+  font-family: 'Noto Sans', 'Noto Sans Georgian', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.lang-btn[data-lang-set="ka"] {
+  font-family: 'Noto Sans Georgian', 'Noto Sans', sans-serif;
+}
+
+/* The MOKRI wordmark and splash screen typography are not overridden. */
+:is(.hero-title, .section-title) {
+  font-family: var(--mokri-display-font);
+  font-weight: var(--mokri-display-weight);
+  letter-spacing: var(--mokri-heading-tracking);
+  line-height: 1.25;
+}
+
+.hero-tagline {
+  font-family: var(--mokri-display-font);
+  font-weight: 700;
+  letter-spacing: var(--mokri-label-tracking);
+  line-height: 1.4;
+}
+
+.hero-desc {
+  font-family: var(--mokri-copy-font);
+  line-height: 1.65;
+}
+
+.hero:has(> .section-title-wrap) .hero-desc {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+:root[lang="ka"] .hero-desc {
+  font-style: normal;
+}
+
+/* Card titles and descriptive copy have a consistent reading hierarchy. */
+:is(.svc-name, .step-title, .why-title, .val-title, .t-role, .contact-label) {
+  font-family: var(--mokri-ui-font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+}
+
+:is(.svc-desc, .step-text, .why-text, .val-desc, .t-desc, .cta-text-block p) {
+  font-family: var(--mokri-copy-font);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.mission-text {
+  font-family: var(--mokri-copy-font);
+  line-height: 1.8;
+}
+
+.audience-title {
+  font-family: var(--mokri-ui-font);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.audience-list li span[data-lang] {
+  font-family: var(--mokri-ui-font);
+  line-height: 1.5;
+}
+
+:is(.audience-link, .audience-cta) {
+  font-family: var(--mokri-ui-font);
+  letter-spacing: 0.025em;
+}
+
+/* Keep the original button shapes, colors and animation. */
+:is(.btn-primary, .btn-outline, .cta-action, .submit-btn) {
+  font-family: var(--mokri-display-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--mokri-label-tracking);
+  line-height: 1.4;
+}
+
+.cta-text-block h3 {
+  font-family: var(--mokri-display-font);
+  font-weight: var(--mokri-display-weight);
+  letter-spacing: var(--mokri-heading-tracking);
+  line-height: 1.4;
+}
+
+:is(.field-label, .hours-block-label) {
+  font-family: var(--mokri-ui-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.4;
+}
+
+:is(.contact-value, .hours-block-value) {
+  font-family: var(--mokri-copy-font);
+  line-height: 1.5;
+}
+
+:is(.contact-sub, .form-error, .form-status) {
+  font-family: var(--mokri-ui-font);
+  line-height: 1.5;
+}
+
+.contact-sub { font-size: 13px; }
+
+:is(.field, textarea.field) {
+  font-family: var(--mokri-ui-font);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  :is(.hero-title, .section-title) { letter-spacing: 0.02em; }
+  .hero:has(> .section-title-wrap) .hero-desc { font-size: 15px; }
+  :is(.svc-desc, .step-text, .why-text, .val-desc, .t-desc, .cta-text-block p) { font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+  .lang-btn { font-size: 9px; letter-spacing: 0.04em; }
+}
+
+@media (max-width: 360px) {
+  .lang-btn { font-size: 9px; letter-spacing: 0.025em; }
+}
+
+/* ——— STAGE 3: VISUAL CONSISTENCY ——— */
+/* Shared visual details; retain the original palette, content and page structure. */
+:root {
+  --mokri-card-radius: 14px;
+  --mokri-card-surface: linear-gradient(145deg, rgba(77,155,253,0.08) 0%, rgba(254,254,254,0.03) 100%);
+  --mokri-card-accent: rgba(77,155,253,0.35);
+  --mokri-icon-surface: linear-gradient(135deg, rgba(77,155,253,0.22) 0%, rgba(77,155,253,0.08) 100%);
+  --mokri-icon-border: rgba(77,155,253,0.45);
+  --mokri-button-radius: 6px;
+}
+
+/* Match the home page cards to the existing service-card visual language. */
+:is(.audience-card, .svc-card, .step, .why-item, .val-card, .t-card, .contact-card) {
+  background: var(--mokri-card-surface);
+  border-color: var(--border);
+  border-top-color: var(--mokri-card-accent);
+  border-radius: var(--mokri-card-radius);
+}
+
+/* Keep the original home-card height and its existing animated accent. */
+.audience-card:hover {
+  border-color: rgba(77,155,253,0.55);
+  border-top-color: var(--blue);
+}
+
+/* Same icon treatment across sections; preserve the compact home tiles
+   and circular team avatars. Do not change the actual SVG artwork. */
+:is(.audience-icon, .svc-icon, .val-icon, .contact-icon, .t-avatar) {
+  background: var(--mokri-icon-surface);
+  border-color: var(--mokri-icon-border);
+}
+
+:is(.svc-icon, .val-icon, .contact-icon) {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+:is(.svc-icon, .val-icon, .contact-icon) svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Match inner-page glow and divider styling while retaining their heights. */
+.hero:has(> .section-title-wrap) .hero-glow {
+  width: 700px;
+  height: 500px;
+  right: -100px;
+}
+
+.section-divider { max-width: 880px; }
+.section-divider-dot {
+  background: var(--blue);
+  box-shadow: 0 0 14px rgba(77,155,253,0.95);
+}
+
+/* A common content width on larger displays; existing columns and
+   stage-one spacing rules remain unchanged. */
+:is(.services-grid, .steps-grid, .why-grid, .values-grid, .team-grid, .contacts-grid) {
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+/* The orange action and outlined secondary buttons keep their original
+   colors and effects, but use the same dimensions on inner pages. */
+:is(.btn-primary, .btn-outline, .cta-action, .submit-btn) {
+  border-radius: var(--mokri-button-radius);
+  min-height: 46px;
+  padding: 12px 28px;
+  gap: 10px;
+  justify-content: center;
+  text-align: center;
+  max-width: 100%;
+}
+
+.audience-cta { border-radius: var(--mokri-button-radius); }
+
+/* Subtle shared accent for the existing call-to-action sections. */
+.cta-section {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(77,155,253,0.06), transparent 72%);
+}
+
+/* Maintain the existing layout of the contact form and its error states. */
+.field { border-radius: 8px; }
+
+@media (max-width: 560px) {
+  :is(.btn-primary, .btn-outline, .cta-action, .submit-btn) {
+    padding-inline: 20px;
+  }
+
+  .hero:has(> .section-title-wrap) .hero-glow {
+    width: min(700px, 140vw);
+    right: -50px;
+  }
+}
+
+/* ——— STAGE 4: RESPONSIVE LAYOUT ——— */
+/* Retain the original desktop shortcuts; group them on compact screens. */
+.quick-contact-dock { display: contents; }
+
+/* The homepage may grow with translated text or browser zoom instead of
+   clipping its hero and cards inside a fixed viewport. */
+body:has(> .audiences) {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body:has(> .audiences) > .hero {
+  flex-shrink: 0;
+  min-height: auto;
+}
+
+:is(.hero-title, .section-title, .hero-desc, .svc-name, .step-title,
+    .why-title, .val-title, .t-role, .contact-value, .cta-text-block,
+    .audience-title, .audience-list li, .splash-panel, .form-row > *) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+:is(.btn-primary, .btn-outline, .cta-action, .submit-btn, .audience-cta) > svg {
+  flex-shrink: 0;
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .header-nav-link { font-size: 11px; padding-inline: 6px; }
+  .header-nav-link.shop-link { font-size: 10px; letter-spacing: 0.04em; }
+}
+
+@media (max-width: 1100px) {
+  :root { --mokri-dock-height: calc(64px + env(safe-area-inset-bottom, 0px)); }
+
+  body {
+    padding-bottom: var(--mokri-dock-height);
+  }
+
+  .quick-contact-dock {
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(12px, 4vw, 24px);
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 997;
+    height: var(--mokri-dock-height);
+    padding: 8px max(12px, env(safe-area-inset-right, 0px))
+      calc(8px + env(safe-area-inset-bottom, 0px))
+      max(12px, env(safe-area-inset-left, 0px));
+    background: rgba(10,23,40,0.96);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .quick-contact-dock > .float-btn {
+    position: static;
+    inset: auto;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+  }
+
+  .quick-contact-dock > .float-btn svg { width: 23px; height: 23px; }
+  body.nav-open .quick-contact-dock { visibility: hidden; }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 521px) and (max-width: 1100px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .contacts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .contacts-grid > .contact-card { grid-column: span 2; }
+  .contacts-grid > .contact-card:last-child:nth-child(2n + 1) { grid-column: 2 / span 2; }
+}
+
+@media (min-width: 521px) and (max-width: 900px) {
+  .values-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .values-grid > .val-card { grid-column: span 2; }
+  .values-grid > .val-card:last-child:nth-child(2n + 1) { grid-column: 2 / span 2; }
+}
+
+@media (max-width: 900px) {
+  :root { --mokri-mobile-header: calc(68px + env(safe-area-inset-top, 0px)); }
+
+  body { padding-top: var(--mokri-mobile-header); }
+  .lang-bar {
+    height: var(--mokri-mobile-header);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+  }
+
+  .lang-bar-logo { justify-self: start; }
+  .lang-switcher { justify-self: end; flex-shrink: 0; }
+  .nav-toggle { width: 44px; height: 44px; justify-self: end; }
+  .header-nav {
+    top: var(--mokri-mobile-header);
+    max-height: calc(100vh - var(--mokri-mobile-header));
+    max-height: calc(100dvh - var(--mokri-mobile-header));
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
+    visibility: hidden;
+  }
+
+  .lang-bar.is-open .header-nav { visibility: visible; }
+  .header-nav-link { min-height: 44px; white-space: normal; }
+  .nav-backdrop { top: var(--mokri-mobile-header); }
+  body.nav-open { overflow-y: hidden; }
+  .hero:has(> .section-title-wrap) { padding-block: 56px; }
+  :is(.hero-title, .section-title) { width: auto; }
+  .section-title-wrap { margin-bottom: 36px; }
+
+  /* Keep page edges safe in notched-device landscape orientation. */
+  :is(.hero, .services, .why, .mission, .values, .team-section, .contacts,
+      .form-section, .cta-section, .process, .hours-banner, .audiences) {
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 600px) {
+  :is(.services-grid, .steps-grid, .why-grid, .audiences-inner) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  :is(.services, .process, .why, .mission, .values, .team-section,
+      .contacts, .form-section, .cta-section) { padding-block: 48px; }
+
+  .hero:has(> .section-title-wrap) { min-height: auto; padding-block: 48px; }
+  .hero:has(> .section-title-wrap) .hero-desc { margin-bottom: 24px; }
+  .hero:has(> .section-title-wrap):not(:has(> .hero-cta)) .hero-desc { margin-bottom: 0; }
+  .section-title-wrap { gap: 16px; margin-bottom: 28px; }
+  .section-divider { gap: 10px; }
+  .audience-card { min-width: 0; }
+  .audience-list li span[data-lang] { font-size: 13px; }
+  .audience-actions { gap: 12px; }
+  .audience-cta { min-height: 44px; white-space: normal; text-align: center; }
+
+  .hours-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .hours-divider { display: none; }
+  .hours-banner { padding-block: 32px; }
+
+  /* 16px input text avoids automatic focus zoom on iOS. */
+  :is(.field, textarea.field) { font-size: 16px; }
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  .submit-btn { width: 100%; }
+  .cta-inner { gap: 24px; }
+  footer { height: auto; }
+}
+
+@media (max-width: 520px) {
+  :is(.values-grid, .team-grid, .contacts-grid) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lang-bar { gap: 6px; padding-inline: max(10px, env(safe-area-inset-left, 0px)) max(10px, env(safe-area-inset-right, 0px)); }
+  .lang-bar-logo { font-size: 19px; letter-spacing: 3px; }
+  .lang-switcher { gap: 2px; padding: 2px; }
+  .lang-btn { min-height: 34px; padding: 5px 7px; font-size: 10px; letter-spacing: 0.025em; }
+  .audience-actions > :is(.audience-link, .audience-cta) { min-width: 0; max-width: 100%; }
+  .footer-social { gap: 10px; }
+}
+
+@media (max-width: 360px) {
+  .lang-bar-logo { font-size: 17px; letter-spacing: 2px; }
+  .lang-btn { padding-inline: 5px; }
+  .audience-actions { flex-direction: column; align-items: stretch; }
+  .audience-cta { justify-content: center; }
+  .hours-inner { gap: 16px; }
+  .hours-block-label { font-size: 11px; }
+}
+
+/* Keep the welcome screen accessible on short and narrow displays. */
+@media (max-width: 600px), (max-height: 700px) {
+  #splash {
+    padding: max(12px, env(safe-area-inset-top, 0px))
+      max(12px, env(safe-area-inset-right, 0px))
+      max(12px, env(safe-area-inset-bottom, 0px))
+      max(12px, env(safe-area-inset-left, 0px));
+    justify-content: flex-start;
+  }
+
+  .splash-inner { flex-shrink: 0; width: 100%; max-width: 880px; padding-inline: 8px; }
+  .splash-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .splash-panels { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-height: 500px) and (max-width: 1100px) {
+  .splash-inner { gap: 8px; padding-block: 8px; }
+  .splash-logo svg { width: 56px; height: 56px; }
+  .splash-panel { padding: 12px; }
+  .hero:has(> .section-title-wrap) { min-height: auto; padding-block: 32px; }
+}
+
+/* ——— STAGE 5: MOTION AND INTERACTION ——— */
+/* Shared motion timing, without changing layout or the original brand effects. */
+:root {
+  --mokri-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mokri-motion-fast: 180ms;
+  --mokri-motion-normal: 280ms;
+  --mokri-motion-reveal: 480ms;
+}
+
+/* Content stays visible by default, even without JavaScript or IntersectionObserver. */
+:is(.audience-card, .svc-card, .step, .why-item, .val-card, .t-card, .contact-card) {
+  opacity: 1;
+  transform: none;
+  transition: transform var(--mokri-motion-normal) var(--mokri-motion-ease),
+    border-color var(--mokri-motion-normal) ease,
+    box-shadow var(--mokri-motion-normal) ease;
+  transition-delay: 0s;
+}
+
+.audience-card:nth-child(2) { transition-delay: 0s; }
+
+@keyframes mokriCardReveal {
+  from { opacity: 0.35; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mokri-revealed {
+    animation: mokriCardReveal var(--mokri-motion-reveal) var(--mokri-motion-ease);
+  }
+
+  /* Keep the original logo build visible after the five-second splash. */
+  body.splash-open .hero-logo svg,
+  body.splash-open .hero-logo path {
+    animation-play-state: paused;
+  }
+
+  .hero-logo svg {
+    animation-duration: 5s;
+    animation-iteration-count: 2;
+  }
+}
+
+/* Smooth transitions without animating all CSS properties. */
+.header-nav-link {
+  transition: color var(--mokri-motion-fast) ease,
+    background-color var(--mokri-motion-fast) ease,
+    border-color var(--mokri-motion-fast) ease;
+}
+
+.lang-btn {
+  transition: background-color var(--mokri-motion-fast) ease,
+    color var(--mokri-motion-fast) ease;
+}
+
+:is(.btn-primary, .btn-outline, .audience-cta, .cta-action, .submit-btn) {
+  transition: transform var(--mokri-motion-fast) var(--mokri-motion-ease),
+    box-shadow var(--mokri-motion-normal) ease,
+    border-color var(--mokri-motion-fast) ease,
+    color var(--mokri-motion-fast) ease,
+    background-color var(--mokri-motion-fast) ease;
+}
+
+:is(.btn-primary, .audience-cta, .cta-action, .submit-btn)::before {
+  transition-duration: 550ms;
+}
+
+:is(.btn-primary, .btn-outline, .audience-cta, .cta-action, .submit-btn, .float-btn):active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Avoid sticky hover movement on touchscreens. */
+@media (hover: none), (pointer: coarse) {
+  :is(.audience-card, .svc-card, .step, .why-item, .val-card, .t-card, .contact-card):hover {
+    transform: none !important;
+  }
+  .audience-card:hover .audience-icon,
+  .audience-card:hover .audience-icon svg,
+  .hero-logo:hover svg,
+  .float-btn:hover {
+    transform: none;
+  }
+  :is(.btn-primary, .audience-cta, .cta-action, .submit-btn):hover::before {
+    transition: none;
+    transform: translateX(-110%);
+  }
+}
+
+@media (max-width: 900px) {
+  .header-nav {
+    transition: transform var(--mokri-motion-normal) var(--mokri-motion-ease),
+      opacity var(--mokri-motion-fast) ease,
+      visibility 0s linear var(--mokri-motion-normal);
+  }
+
+  .lang-bar.is-open .header-nav {
+    transition-delay: 0s;
+  }
+
+  .nav-backdrop { transition-duration: var(--mokri-motion-fast); }
+}
+
+/* Honor system motion preferences while preserving navigation and layout. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  :is(.mokri-revealed, .hero-logo svg, .hero-logo path, .splash-inner, .splash-panel,
+      .splash-divider-dot, .splash-countdown-number) {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  :is(.audience-card, .svc-card, .step, .why-item, .val-card, .t-card, .contact-card):hover,
+  :is(.btn-primary, .btn-outline, .audience-cta, .cta-action, .submit-btn, .float-btn):active,
+  .float-btn:hover,
+  .hero-logo:hover svg,
+  .audience-card:hover .audience-icon,
+  .audience-card:hover .audience-icon svg {
+    transform: none !important;
+  }
+}
+
+/* ——— STAGE 6: PERFORMANCE ——— */
+/* The existing bottom dock already blurs the page behind it.
+   Avoid four redundant backdrop filters on top of that same surface. */
+@media (max-width: 1100px) {
+  .quick-contact-dock > .float-btn {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Preserve the translucent appearance while reducing blur work on touch devices.
+   Desktop rendering and the original logo/splash animations remain unchanged. */
+@media (hover: none) and (pointer: coarse) {
+  .lang-bar {
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+  }
+
+  .header-nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ——— FINAL SYMMETRY PASS ——— */
+/* One optical axis for headings, reading columns, and paired actions. */
+.hero > .hero-desc {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+}
+body:has(> .audiences) > .hero > .hero-desc { max-width: 580px; }
+.hero:has(> .section-title-wrap) > .section-title-wrap {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto 28px;
+}
+.hero:has(> .section-title-wrap) > .hero-glow {
+  left: 50%;
+  right: auto;
+  transform: translate(-50%, -50%);
+}
+.hero:has(> .section-title-wrap) > .hero-desc { margin-bottom: 0; }
+.hero:has(> .hero-cta) > .hero-desc { margin-bottom: 32px; }
+
+.hero-cta:has(> .btn-outline) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 600px);
+  gap: 16px;
+  align-items: stretch;
+}
+.hero-cta:has(> .btn-outline) > :is(.btn-primary, .btn-outline) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px 16px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Identical action columns in the two homepage cards. */
+.audiences-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.audience-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: stretch;
+  gap: 12px;
+}
+.audience-actions > .audience-cta {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.audience-actions > .audience-link { min-width: 0; }
+.audience-actions > .audience-cta > svg { flex-shrink: 0; }
+
+/* Use the same centered CTA hierarchy on the three service/about pages. */
+.cta-inner { flex-direction: column; gap: 24px; align-items: center; }
+.cta-text-block { text-align: center; width: 100%; max-width: 760px; }
+.cta-inner > .btn-primary { width: min(100%, 290px); }
+.cta-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 600px);
+  margin: 24px auto 0;
+  gap: 16px;
+}
+.cta-actions > .cta-action { width: 100%; min-width: 0; overflow-wrap: anywhere; }
+
+/* Equal-width hour cells prevent orphaned separators on wrap. */
+.hours-inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+}
+.hours-divider { display: none; }
+.hours-block { min-width: 0; justify-content: center; padding: 8px 12px; overflow-wrap: anywhere; }
+.hours-block:not(:last-child) { border-right: 1px solid var(--border); }
+
+footer { height: auto; min-height: 68px; }
+.footer-social {
+  display: grid;
+  grid-template-columns: repeat(6, 34px);
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.footer-social > a { flex-shrink: 0; }
+
+@media (min-width: 1600px) {
+  .hero > .hero-desc,
+  body:has(> .audiences) > .hero > .hero-desc { max-width: 760px; }
+}
+@media (max-width: 900px) {
+  .hours-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 0; }
+  .hours-block:not(:last-child) { border-right: 0; }
+  .hours-block:nth-of-type(4n + 1) { border-right: 1px solid var(--border); }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .audience-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .audiences-inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .hero:has(> .section-title-wrap) > .section-title-wrap { margin-bottom: 24px; }
+  .hero:has(> .hero-cta) > .hero-desc { margin-bottom: 24px; }
+  .hero-cta:has(> .btn-outline), .cta-actions { grid-template-columns: minmax(0, 1fr); width: min(100%, 320px); gap: 12px; }
+}
+@media (max-width: 480px) {
+  .audience-actions { grid-template-columns: minmax(0, 1fr); }
+  .audience-actions > .audience-link { justify-content: center; }
+  .footer-social { gap: 10px; }
+}
+@media (max-width: 300px) {
+  .footer-social { grid-template-columns: repeat(3, 34px); }
+}
+
+/* Expanded navigation: collapse before seven links compete with logo/languages. */
+@media (min-width:1200px) and (max-width:1450px) {
+  .lang-bar { grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; padding-inline: 22px; }
+  .header-nav { gap: 2px; }
+  .header-nav-link { padding-inline: 7px; font-size: 11px; }
+  .header-nav-link.shop-link { margin-left: 3px; letter-spacing: .04em; }
+}
+@media (min-width:901px) and (max-width:1199px) {
+  .lang-bar { grid-template-columns:minmax(0,1fr) auto auto; gap:12px; padding-inline:24px; }
+  .lang-bar-logo { justify-self:start; }
+  .lang-switcher { justify-self:end; }
+  .nav-toggle { display:inline-flex; width:44px; height:44px; justify-self:end; }
+  .header-nav { position:fixed; top:68px; left:0; right:0; flex-direction:column; align-items:stretch; justify-self:stretch; gap:4px; padding:16px 24px 24px; background:rgba(10,23,40,.98); border-bottom:1px solid var(--border); opacity:0; visibility:hidden; pointer-events:none; transform:translateY(-100%); transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s; max-height:calc(100dvh - 68px); overflow-y:auto; overscroll-behavior:contain; z-index:999; }
+  .lang-bar.is-open .header-nav { opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0); transition-delay:0s; }
+  .header-nav-link { padding:12px 14px; min-height:44px; font-size:14px; white-space:normal; text-align:left; }
+  .header-nav-link::after { display:none; }
+  .header-nav-link.shop-link { margin:6px 0 0; text-align:center; }
+  .nav-backdrop { position:fixed; inset:68px 0 0; background:rgba(0,0,0,.5); opacity:0; pointer-events:none; z-index:998; }
+  .lang-bar.is-open ~ .nav-backdrop { opacity:1; pointer-events:auto; }
+  body.nav-open { overflow-y:hidden; }
+}
+@media (prefers-reduced-motion:reduce) { .header-nav { transition:none !important; } }
