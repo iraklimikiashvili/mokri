@@ -1051,3 +1051,79 @@ footer { height: auto; min-height: 68px; }
   .quick-contact-dock { gap:6px; padding-inline:6px; }
   .quick-contact-dock > .float-btn { flex:0 1 44px; min-width:0; }
 }
+
+/* Responsive audit: medium desktop uses a centered second row, while
+   wide desktops retain a single row. No absolute-positioned navigation. */
+:root { --mokri-header-offset: 68px; }
+html { scroll-padding-top: calc(var(--mokri-header-offset) + 12px); }
+[hidden] { display:none !important; }
+.lang-bar > *, .header-nav-primary > *, .header-nav-external > * { min-width:0; }
+.header-nav-external .shop-link svg { flex:none; }
+@media (min-width:1200px) and (max-width:1499.98px) {
+  :root { --mokri-header-offset: 104px; }
+  body { padding-top:var(--mokri-header-offset); }
+  .lang-bar {
+    height:var(--mokri-header-offset);
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:52px 51px;
+    gap:0 12px;
+    padding-inline:clamp(16px,2vw,28px);
+  }
+  .lang-bar-logo { grid-column:1; grid-row:1; }
+  .header-utilities { grid-column:2; grid-row:1; gap:10px; }
+  .header-nav {
+    grid-column:1/-1; grid-row:2; align-self:stretch;
+    width:100%; justify-content:center;
+    border-top:1px solid var(--border);
+  }
+  .header-nav-primary { width:auto; gap:clamp(4px,1vw,16px); }
+  .header-nav-primary > .header-nav-link { font-size:12.5px; padding:8px 12px; white-space:nowrap; }
+}
+@media (min-width:1500px) {
+  .header-nav-primary > .header-nav-link { white-space:normal; overflow-wrap:anywhere; }
+  .header-nav-primary { flex-wrap:wrap; row-gap:0; }
+}
+@media (min-width:2200px) { :root { --mokri-header-offset:76px; } }
+@media (max-width:900px) { :root { --mokri-header-offset:var(--mokri-mobile-header); } }
+/* Cover fractional viewport widths produced by browser zoom. */
+@media (min-width:900.01px) and (max-width:1199.98px) {
+  .lang-bar { grid-template-columns:minmax(0,1fr) auto auto; }
+  .nav-toggle { display:inline-flex; width:44px; height:44px; }
+  .header-nav { position:fixed; top:68px; left:0; right:0; flex-direction:column;
+    align-items:stretch; padding:16px 24px 24px; background:rgba(10,23,40,.98);
+    border-bottom:1px solid var(--border); opacity:0; visibility:hidden;
+    pointer-events:none; transform:translateY(-100%);
+    max-height:calc(100vh - 68px); max-height:calc(100dvh - 68px);
+    overflow-y:auto; z-index:999; }
+  .lang-bar.is-open .header-nav { opacity:1; visibility:visible; pointer-events:auto; transform:none; }
+  .header-nav-link { padding:12px 14px; min-height:44px; font-size:14px; white-space:normal; }
+  .nav-backdrop { position:fixed; inset:68px 0 0; background:rgba(0,0,0,.5); opacity:0; pointer-events:none; z-index:998; }
+  .lang-bar.is-open ~ .nav-backdrop { opacity:1; pointer-events:auto; }
+  body.nav-open { overflow-y:hidden; }
+}
+@media(max-width:320px) {
+  .lang-bar-logo { font-size:clamp(12px,5vw,15px); letter-spacing:1px; }
+  .lang-btn { padding-inline:3px; font-size:9px; }
+  .nav-toggle { width:40px; height:44px; }
+  .guide-tabs button { font-size:13px; min-width:0; }
+  .guide-card { padding:14px; }
+  .guide-steps li { grid-template-columns:28px minmax(0,1fr); gap:8px; }
+  .guide-steps li::before { width:28px; height:28px; }
+  .price-table th,.price-table td { padding-inline:5px; }
+}
+:is(.audience-card,.svc-card,.why-item,.val-card,.contact-card,.step,.price-pack,.checkout-content,.guide-card) {
+  min-inline-size:0; max-inline-size:100%;
+}
+:is(.audience-actions,.hero-cta,.cta-actions,.checkout-links,.guide-downloads) > * {
+  min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere;
+}
+:is(.form-row,.checkout-grid,.checkout-methods,.checkout-otp-row) > * { min-width:0; }
+:where(input,textarea,select,button) { max-inline-size:100%; }
+@media(max-width:480px) {
+  .hours-inner { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .header-nav-external-mobile > .shop-link { display:flex; align-items:center; justify-content:center; }
+}
+@media(max-width:300px) {
+  .hours-inner { grid-template-columns:minmax(0,1fr); }
+  .hours-block:nth-of-type(n) { border-right:0; }
+}
