@@ -1,0 +1,41 @@
+name: Responsive browser audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - '.github/tests/responsive.mjs'
+      - '.github/workflows/responsive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    env:
+      BROWSER: ${{ matrix.browser }}
+      SHOP_ROOT: ${{ github.workspace }}/shop-mokri
+      REQUIRE_SHOP: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: iraklimikiashvili/shop.mokri
+          ref: main
+          path: shop-mokri
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix .github/tests --no-save --no-package-lock playwright@1.56.1
+      - run: node .github/tests/node_modules/playwright/cli.js install --with-deps "$BROWSER"
+      - run: node .github/tests/responsive.mjs
